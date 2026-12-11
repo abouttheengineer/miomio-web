@@ -24,7 +24,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
-body{background:#fff;color:var(--fg);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased;}
+body{background:var(--cream);color:var(--fg);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased;}
 
 /* ── NAV ── */
 nav{
@@ -56,7 +56,7 @@ nav{
 }
 .hero__right{
   position:relative;
-  background:#e8e2dc url('assets/images/hero-woman-8.webp') center center/cover no-repeat;
+  background:#e8e2dc url('assets/images/hero-woman-8.webp') center center/130% auto no-repeat;
   min-height:560px;
 }
 .hero__right::before{
@@ -64,6 +64,7 @@ nav{
   position:absolute;inset:0;
   background:
     linear-gradient(to right, var(--cream) 0%, transparent 28%),
+    linear-gradient(to left, rgba(248,245,242,0.55) 0%, transparent 22%),
     linear-gradient(to top, var(--cream) 0%, transparent 18%),
     linear-gradient(to bottom, var(--cream) 0%, transparent 10%);
   pointer-events:none;
@@ -114,7 +115,7 @@ nav{
 .hero__note{font-size:11px;color:var(--fg-3);margin-top:10px;}
 
 /* ── SECTION BASE ── */
-.sec{padding:104px 80px;}
+.sec{padding:104px 80px;background:#fff;}
 .sec--cream{background:var(--cream);}
 .sec--greige{background:var(--greige);}
 .container{max-width:1080px;margin:0 auto;}
@@ -318,6 +319,7 @@ nav{
   .hero__right{
     position:absolute;inset:0;min-height:unset;z-index:0;
     background-position:right top!important;
+    background-size:cover!important;
   }
   .hero__right::before{
     background:
