@@ -44,7 +44,6 @@ nav{
 }
 
 /* ── HERO ── */
-.hero-wrap{max-width:1300px;margin:0 auto;}
 .hero{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -52,7 +51,7 @@ nav{
 }
 .hero__left{
   background:var(--cream);
-  padding:80px 72px;
+  padding:80px 72px 80px clamp(72px, 8vw, 130px);
   display:flex;flex-direction:column;justify-content:center;
 }
 .hero__right{
@@ -350,7 +349,6 @@ nav{
   <a class="nav-cta" href="apply.html">24時間無料で試す</a>
 </nav>
 
-<div class="hero-wrap">
 <div class="hero">
   <div class="hero__left">
     <span class="hero__eyebrow">Personal Nutrition Concierge</span>
@@ -373,7 +371,6 @@ nav{
     </a>
   </div>
   <div class="hero__right"></div>
-</div>
 </div>
 
 <div class="features-sec" id="features">
