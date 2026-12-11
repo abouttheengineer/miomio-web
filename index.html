@@ -1,466 +1,605 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <link rel="icon" href="assets/images/icon.png" type="image/png">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>miomio — 栄養士があなたの食事をサポート</title>
-  <meta name="description" content="毎日の食事記録から、あなたにぴったりなアドバイスを。実際の栄養士とチャットで気軽に相談できます。">
-  <link rel="stylesheet" href="assets/css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>miomio — 毎日話せる管理栄養士がいる</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rose:    #c46278;
+  --cream:   #f8f5f2;
+  --greige:  #ede9e4;
+  --gold:    #c8b48a;
+  --gold-bg: rgba(200,180,138,0.88);
+  --fg:      #1a1714;
+  --fg-2:    #4a4440;
+  --fg-3:    #9a8e88;
+  --border:  #ddd8d2;
+  --serif:   "Noto Serif JP","Hiragino Mincho ProN",serif;
+  --klee:    "Klee One",serif;
+  --garamond:"Cormorant Garamond",serif;
+  --sans:    "Noto Sans JP","Hiragino Sans",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:#fff;color:var(--fg);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:90;
+  padding:0 48px;height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:#fff;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+}
+.logo img{height:32px;width:auto;display:block;}
+.nav-links{display:flex;gap:36px;align-items:center;}
+.nav-link{font-size:12px;font-weight:300;color:var(--fg-3);letter-spacing:0.06em;text-decoration:none;}
+.nav-cta{
+  font-size:12px;font-weight:400;letter-spacing:0.06em;
+  border:1px solid var(--fg);color:var(--fg);
+  padding:9px 24px;border-radius:999px;text-decoration:none;
+}
+
+/* ── HERO ── */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:90vh;
+}
+.hero__left{
+  background:var(--cream);
+  padding:80px 72px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.hero__right{
+  position:relative;
+  background:#e8e2dc url('assets/images/hero-woman-8.webp') center center/cover no-repeat;
+  min-height:560px;
+}
+.hero__right::before{
+  content:'';
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to right, var(--cream) 0%, transparent 28%),
+    linear-gradient(to top, var(--cream) 0%, transparent 18%),
+    linear-gradient(to bottom, var(--cream) 0%, transparent 10%);
+  pointer-events:none;
+  z-index:1;
+}
+.hero__eyebrow{
+  display:block;
+  font-family:var(--garamond);font-size:11px;font-weight:300;
+  letter-spacing:0.26em;text-transform:uppercase;
+  color:var(--fg-3);margin-bottom:20px;
+}
+.hero h1{
+  font-family:var(--klee);
+  font-size:clamp(2.2rem,3.5vw,3.4rem);
+  font-weight:400;line-height:1.55;
+  color:var(--fg);
+  letter-spacing:0.04em;
+  margin-bottom:24px;
+}
+.hero__sub{
+  font-size:14px;font-weight:300;color:var(--fg-2);
+  line-height:2;margin-bottom:36px;max-width:360px;
+}
+.hero__badges{
+  display:flex;gap:16px;margin-bottom:40px;
+}
+.hero__badge{
+  width:96px;height:96px;border-radius:50%;
+  background:var(--gold-bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+}
+.hero__badge-en{
+  font-family:var(--garamond);font-size:11px;font-weight:300;
+  color:rgba(255,255,255,0.85);letter-spacing:0.1em;
+}
+.hero__badge-ja{font-size:10px;font-weight:300;color:rgba(255,255,255,0.7);}
+.hero__badge-num{
+  font-family:var(--garamond);font-size:1.5rem;font-weight:400;
+  color:#fff;line-height:1;
+}
+.btn-white{
+  display:inline-block;
+  background:var(--fg);color:#fff;
+  padding:14px 36px;border-radius:999px;
+  font-size:13px;font-weight:400;letter-spacing:0.08em;
+  width:fit-content;text-decoration:none;
+}
+.hero__note{font-size:11px;color:var(--fg-3);margin-top:10px;}
+
+/* ── SECTION BASE ── */
+.sec{padding:104px 80px;}
+.sec--cream{background:var(--cream);}
+.sec--greige{background:var(--greige);}
+.container{max-width:1080px;margin:0 auto;}
+.en-label{
+  display:block;
+  font-family:var(--garamond);font-size:11px;font-weight:300;
+  letter-spacing:0.26em;text-transform:uppercase;
+  color:var(--fg-3);margin-bottom:14px;
+}
+.en-label--light{color:rgba(255,255,255,0.4);}
+.ja-heading{
+  font-family:var(--serif);
+  font-size:clamp(1.6rem,3vw,2.4rem);
+  font-weight:300;letter-spacing:0.04em;line-height:1.5;
+  color:var(--fg);margin-bottom:20px;
+}
+.ja-heading--light{color:#f0ece8;}
+.lead{font-size:14px;font-weight:300;color:var(--fg-2);line-height:2;max-width:480px;}
+.lead--light{color:rgba(255,255,255,0.55);}
+
+/* ── FEATURES ── */
+.features-sec{padding:100px 80px;background:#fff;}
+.features-header{text-align:center;margin-bottom:72px;}
+.features-tagline{
+  font-family:var(--serif);
+  font-size:clamp(1.4rem,2.6vw,2rem);
+  font-weight:300;letter-spacing:0.04em;
+  color:var(--fg);line-height:1.65;
+}
+.features-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;border-top:1px solid var(--border);
+}
+.feat{padding:40px 28px;border-right:1px solid var(--border);}
+.feat:last-child{border-right:none;}
+.feat__num{
+  font-family:var(--garamond);font-size:2.6rem;font-weight:300;
+  color:var(--border);line-height:1;margin-bottom:20px;display:block;
+}
+.feat__title{
+  font-family:var(--serif);font-size:0.95rem;font-weight:400;
+  color:var(--fg);letter-spacing:0.03em;margin-bottom:10px;
+}
+.feat__body{font-size:12.5px;font-weight:300;color:var(--fg-2);line-height:1.9;}
+@media(max-width:860px){
+  .features-sec{padding:72px 24px;}
+  .features-grid{grid-template-columns:1fr 1fr;}
+  .feat{border-right:none;border-bottom:1px solid var(--border);}
+  .feat:nth-child(odd){border-right:1px solid var(--border);}
+}
+
+/* ── GOAL TABS ── */
+.goal-sec{padding:100px 80px;background:var(--greige);}
+.goal-tabs{
+  display:flex;gap:0;margin-top:48px;
+  border:1px solid var(--border);
+}
+.goal-tab{
+  flex:1;padding:22px 24px;text-align:center;cursor:pointer;
+  border-right:1px solid var(--border);
+  font-family:var(--serif);font-size:0.9rem;color:var(--fg-3);
+  transition:all 0.2s;line-height:1.4;
+}
+.goal-tab:last-child{border-right:none;}
+.goal-tab.active{background:var(--fg);color:#fff;}
+.goal-tab:hover:not(.active){background:var(--cream);color:var(--fg);}
+.goal-tab .goal-en{
+  display:block;font-family:var(--garamond);font-size:10px;
+  letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:5px;opacity:0.5;
+}
+.goal-panel{display:none;padding:56px 0;}
+.goal-panel.active{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:72px;align-items:start;
+}
+.goal-panel-lead{
+  font-family:var(--serif);font-size:1.3rem;font-weight:300;
+  line-height:1.65;color:var(--fg);letter-spacing:0.03em;
+}
+.goal-features{list-style:none;display:flex;flex-direction:column;}
+.goal-features li{
+  padding:18px 0;border-bottom:1px solid var(--border);
+  font-size:13px;color:var(--fg-2);font-weight:300;line-height:1.75;
+  display:flex;gap:16px;align-items:flex-start;
+}
+.goal-features li:first-child{border-top:1px solid var(--border);}
+.goal-feat-num{
+  font-family:var(--garamond);font-size:11px;font-weight:300;
+  color:var(--fg-3);min-width:16px;padding-top:2px;letter-spacing:0.08em;
+}
+.goal-cta{
+  text-align:center;
+  padding-top:48px;
+  border-top:1px solid var(--border);
+  margin-top:8px;
+}
+.goal-cta-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--fg);color:#fff;
+  padding:16px 44px;border-radius:999px;
+  font-size:13px;font-weight:400;letter-spacing:0.08em;
+  text-decoration:none;
+  transition:opacity 0.15s,transform 0.15s;
+}
+.goal-cta-btn:hover{opacity:0.82;transform:translateY(-1px);}
+.goal-cta-btn .btn-arrow{font-size:16px;line-height:1;}
+.goal-cta-note{font-size:11px;color:var(--fg-3);margin-top:12px;letter-spacing:0.04em;}
+@media(max-width:860px){
+  .goal-sec{padding:72px 24px;}
+  .goal-tabs{flex-direction:column;}
+  .goal-tab{border-right:none;border-bottom:1px solid var(--border);text-align:left;}
+  .goal-panel.active{grid-template-columns:1fr;gap:36px;}
+}
+
+/* ── MIOちゃん ── */
+.mio-layout{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:600px;align-items:stretch;}
+.mio-phone-panel{
+  background:var(--greige);
+  display:flex;align-items:center;justify-content:center;
+  padding:72px 56px;min-height:520px;
+}
+.mio-phone-img{
+  width:100%;max-width:260px;
+  border-radius:28px;
+  box-shadow:0 32px 80px rgba(0,0,0,0.18),0 8px 24px rgba(0,0,0,0.08);
+  display:block;
+}
+.mio-content{background:#fff;padding:80px 64px;display:flex;flex-direction:column;justify-content:center;}
+.mio-feat-list{display:flex;flex-direction:column;gap:0;margin-top:36px;}
+.mio-feat-row{display:flex;gap:20px;align-items:flex-start;padding:24px 0;border-bottom:1px solid var(--border);}
+.mio-feat-row:last-child{border-bottom:none;}
+.mio-feat-num{font-family:var(--garamond);font-size:11px;font-weight:300;color:var(--fg-3);letter-spacing:0.1em;padding-top:3px;min-width:20px;}
+.mio-feat-row h3{font-family:var(--serif);font-size:0.95rem;font-weight:400;color:var(--fg);margin-bottom:5px;letter-spacing:0.03em;}
+.mio-feat-row p{font-size:12.5px;font-weight:300;color:var(--fg-2);line-height:1.85;}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;background:var(--fg);color:#fff;font-size:11px;padding:4px 12px;border-radius:999px;margin-bottom:14px;letter-spacing:0.06em;}
+
+/* ── SPLIT ── */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:520px;}
+.split__photo{min-height:420px;background:#ccc center/cover no-repeat;}
+.split--reverse .split__photo{order:2;}
+.split--reverse .split__content{order:1;}
+.split__content{padding:80px 64px;display:flex;flex-direction:column;justify-content:center;}
+.features-list{display:flex;flex-direction:column;gap:0;}
+.feature-item{display:flex;gap:28px;align-items:flex-start;padding:28px 0;border-bottom:1px solid var(--border);}
+.feature-item:last-child{border-bottom:none;}
+.feature-num{font-family:var(--garamond);font-size:11px;font-weight:300;color:var(--fg-3);letter-spacing:0.1em;padding-top:3px;min-width:20px;}
+.feature-item h3{font-family:var(--serif);font-size:1rem;font-weight:400;color:var(--fg);margin-bottom:6px;letter-spacing:0.03em;}
+.feature-item p{font-size:13px;font-weight:300;color:var(--fg-2);line-height:1.85;}
+
+/* ── COMPARISON ── */
+.comp-wrap{overflow-x:auto;margin-top:48px;}
+.comp-table{width:100%;border-collapse:collapse;min-width:580px;}
+.comp-table th,.comp-table td{padding:16px 20px;text-align:center;border-bottom:1px solid var(--border);font-size:13px;font-weight:300;}
+.comp-table thead th{font-family:var(--garamond);font-size:11px;font-weight:300;letter-spacing:0.12em;text-transform:uppercase;color:var(--fg-3);border-bottom:1px solid var(--fg);padding-bottom:14px;}
+.comp-table td:first-child{text-align:left;color:var(--fg-2);padding-left:0;}
+.col-m{background:var(--cream);}
+.col-m-head{background:var(--cream);font-family:var(--serif)!important;font-size:1rem!important;font-weight:400!important;color:var(--fg)!important;letter-spacing:0.04em;}
+.check{color:var(--rose);font-weight:400;}
+.muted{color:var(--border);}
+
+/* ── PRICING ── */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:52px;}
+.p-card{background:#fff;padding:40px 32px;display:flex;flex-direction:column;}
+.p-card--featured{background:var(--fg);}
+.p-card__tag{font-family:var(--garamond);font-size:10px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg-3);margin-bottom:20px;display:block;}
+.p-card--featured .p-card__tag{color:rgba(255,255,255,0.4);}
+.p-card__name{font-family:var(--serif);font-size:1.1rem;font-weight:400;color:var(--fg);margin-bottom:6px;}
+.p-card--featured .p-card__name{color:#f0ece8;}
+.p-card__amount{font-family:var(--garamond);font-size:3rem;font-weight:300;color:var(--fg);line-height:1;margin-bottom:4px;}
+.p-card--featured .p-card__amount{color:#f0ece8;}
+.p-card__amount.free{font-size:2rem;padding-top:0.5rem;}
+.p-card__period{font-size:12px;color:var(--fg-3);margin-bottom:28px;font-weight:300;}
+.p-card--featured .p-card__period{color:rgba(255,255,255,0.4);}
+.p-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;flex:1;}
+.p-card li{font-size:13px;font-weight:300;color:var(--fg-2);display:flex;gap:10px;align-items:flex-start;}
+.p-card--featured li{color:rgba(255,255,255,0.65);}
+.p-card li::before{content:"—";color:var(--border);flex-shrink:0;}
+.p-card--featured li::before{color:rgba(255,255,255,0.2);}
+.btn-plan{display:block;text-align:center;padding:12px;border-radius:999px;font-size:12px;font-weight:400;letter-spacing:0.06em;margin-top:28px;text-decoration:none;}
+.btn-plan--border{border:1px solid var(--border);color:var(--fg-2);}
+.btn-plan--light{border:1px solid rgba(255,255,255,0.3);color:#fff;}
+
+/* ── CTA ── */
+.cta-sec{background:var(--greige);padding:96px 80px;text-align:center;}
+.cta-sec h2{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:300;color:var(--fg);line-height:1.6;letter-spacing:0.04em;margin-bottom:14px;}
+.cta-sec p{font-size:13px;color:var(--fg-3);margin-bottom:36px;line-height:1.9;}
+.btn-cta{display:inline-block;background:var(--fg);color:#fff;padding:16px 52px;border-radius:999px;font-size:13px;font-weight:400;letter-spacing:0.08em;text-decoration:none;transition:opacity 0.15s;}
+.btn-cta:hover{opacity:0.8;}
+.cta-note{font-size:11px;color:var(--fg-3);margin-top:14px;display:block;letter-spacing:0.04em;}
+
+@media(max-width:860px){
+  nav{padding:0 24px;}
+  .nav-links{display:none;}
+  .hero{grid-template-columns:1fr;}
+  .hero__left{padding:56px 28px;}
+  .hero h1{font-size:2rem;}
+  .hero__right{min-height:400px;background-position:center 10%!important;}
+  .sec{padding:72px 24px;}
+  .mio-layout,.split{grid-template-columns:1fr;}
+  .mio-phone-panel{padding:40px 32px;min-height:260px;}
+  .mio-phone-img{max-width:200px;}
+  .split__photo{min-height:300px;}
+  .mio-content,.split__content{padding:48px 24px;}
+  .split--reverse .split__photo,.split--reverse .split__content{order:unset;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .cta-content{padding:56px 32px;margin-left:0;max-width:100%;}
+}
+</style>
 </head>
 <body>
 
-  <!-- Sticky mobile CTA (hidden on desktop) -->
-  <div class="sticky-cta" aria-hidden="true">
-    <a href="apply.html" class="btn btn--primary">24時間無料で試す</a>
+<nav>
+  <a class="logo" href="#"><img src="assets/images/logo.svg" alt="miomio"></a>
+  <div class="nav-links">
+    <a class="nav-link" href="#features">サービスについて</a>
+    <a class="nav-link" href="#mio">mioちゃん</a>
+    <a class="nav-link" href="#pricing">料金</a>
   </div>
+  <a class="nav-cta" href="apply.html">24時間無料で試す</a>
+</nav>
 
-  <!-- NAV -->
-  <nav class="nav">
-    <div class="nav__inner">
-      <a href="/" class="logo">
-        <img src="assets/images/logo.svg" alt="miomio" class="logo__img">
+<div class="hero">
+  <div class="hero__left">
+    <span class="hero__eyebrow">Personal Nutrition Concierge</span>
+    <h1>毎日話せる<br>管理栄養士が<br>いる</h1>
+    <p class="hero__sub">担当の管理栄養士があなた専属で伴走。AIコンシェルジュ「mioちゃん」が24時間サポート。女性専用サービスです。</p>
+    <div class="hero__badges">
+      <div class="hero__badge">
+        <span class="hero__badge-en">AI</span>
+        <span class="hero__badge-num">24h</span>
+        <span class="hero__badge-ja">対応</span>
+      </div>
+      <div class="hero__badge">
+        <span class="hero__badge-num" style="font-size:1.1rem;">女性専用</span>
+      </div>
+    </div>
+    <a class="btn-white" href="apply.html">24時間無料で試す</a>
+    <p class="hero__note">クレジットカード不要・いつでも解約可</p>
+    <a href="https://apps.apple.com/app/miomio/id6811325968" target="_blank" rel="noopener" style="display:inline-block;margin-top:20px;">
+      <img src="assets/images/appstore-badge.svg" alt="App Storeからダウンロード" style="height:38px;width:auto;display:block;">
+    </a>
+  </div>
+  <div class="hero__right"></div>
+</div>
+
+<div class="features-sec" id="features">
+  <div class="container">
+    <div class="features-header">
+      <span class="en-label">Features of miomio</span>
+      <p class="features-tagline">あなたに合わせたサポートで<br>理想の健康へ</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat">
+        <span class="feat__num">01</span>
+        <div class="feat__title">AIコンシェルジュ<br>mioちゃん</div>
+        <p class="feat__body">24時間いつでも気軽に話しかけられる栄養特化AI。雑談から始めて、朝の食事記録まで半自動でサポートします。</p>
+      </div>
+      <div class="feat">
+        <span class="feat__num">02</span>
+        <div class="feat__title">担当管理栄養士が<br>専属サポート</div>
+        <p class="feat__body">国家資格を持つ管理栄養士があなた専属で継続的に伴走。毎回説明不要で、体質・ホルモンまで深く理解してもらえます。</p>
+      </div>
+      <div class="feat">
+        <span class="feat__num">03</span>
+        <div class="feat__title">専用アプリで<br>プライバシーを守る</div>
+        <p class="feat__body">LINEに記録が混ざらない。専用アプリだからこそ、生理や体重など誰にも見せたくない情報も気軽に記録できます。</p>
+      </div>
+      <div class="feat">
+        <span class="feat__num">04</span>
+        <div class="feat__title">女性の体質・<br>メンタルまで対応</div>
+        <p class="feat__body">PMS・更年期・産後など女性特有の不調への対応はもちろん、ストレス食い・モチベーション維持まで対応します。</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:56px;">
+      <a href="features.html" style="font-family:var(--garamond);font-size:13px;font-weight:300;letter-spacing:0.14em;color:var(--fg);border-bottom:1px solid var(--fg);padding-bottom:3px;text-decoration:none;">miomioをもっと詳しく &nbsp;→</a>
+    </div>
+  </div>
+</div>
+
+<div class="goal-sec">
+  <div class="container">
+    <span class="en-label">Who is miomio for?</span>
+    <h2 class="ja-heading">あなたの目標に合わせた<br>サポートを選ぶ</h2>
+    <div class="goal-tabs">
+      <div class="goal-tab active" onclick="switchGoal(0)">
+        <span class="goal-en">Sports</span>
+        スポーツ特化
+      </div>
+      <div class="goal-tab" onclick="switchGoal(1)">
+        <span class="goal-en">Diet</span>
+        ダイエット特化
+      </div>
+      <div class="goal-tab" onclick="switchGoal(2)">
+        <span class="goal-en">Allergy &amp; Constitution</span>
+        アレルギー・体質改善
+      </div>
+    </div>
+    <div class="goal-panels">
+      <div class="goal-panel active">
+        <p class="goal-panel-lead">トレーニングの成果を最大化する、スポーツ栄養の専門サポート。</p>
+        <ul class="goal-features">
+          <li><span class="goal-feat-num">01</span>トレーニング前後の最適な栄養補給タイミングを提案</li>
+          <li><span class="goal-feat-num">02</span>タンパク質・糖質の摂り方をパフォーマンスに合わせて調整</li>
+          <li><span class="goal-feat-num">03</span>筋肉づくりと体脂肪管理を両立した食事プラン</li>
+          <li><span class="goal-feat-num">04</span>大会・シーズンに向けたコンディショニング食</li>
+        </ul>
+      </div>
+      <div class="goal-panel">
+        <p class="goal-panel-lead">食べながら痩せる、リバウンドしない。科学的根拠に基づいた無理のない食事管理。</p>
+        <ul class="goal-features">
+          <li><span class="goal-feat-num">01</span>満足感のある献立でストレスゼロのダイエット</li>
+          <li><span class="goal-feat-num">02</span>代謝アップにつながる食習慣を管理栄養士が設計</li>
+          <li><span class="goal-feat-num">03</span>体重だけでなく体型・体調・気持ちの変化も一緒に追う</li>
+          <li><span class="goal-feat-num">04</span>リバウンドしない「続けられる食べ方」が身につく</li>
+          <li><span class="goal-feat-num">05</span>暴食しそうになったらmioちゃんにチャット相談。気持ちを整えるサポートも</li>
+        </ul>
+      </div>
+      <div class="goal-panel">
+        <p class="goal-panel-lead">体質の根本から変える。アレルギーや不調に特化した食事サポート。</p>
+        <ul class="goal-features">
+          <li><span class="goal-feat-num">01</span>アレルギー食材を記憶し、毎日安心な献立を提案</li>
+          <li><span class="goal-feat-num">02</span>腸内環境を整えて体質から変える食事アプローチ</li>
+          <li><span class="goal-feat-num">03</span>PMS・ホルモンバランスを食事で整える女性特化ケア</li>
+          <li><span class="goal-feat-num">04</span>食物アレルギー・不耐症に詳しい管理栄養士が担当</li>
+        </ul>
+      </div>
+    </div>
+    <div class="goal-cta">
+      <a href="apply.html?goal=sports" class="goal-cta-btn" id="goalBtn">
+        スポーツ特化プランで始める
+        <span class="btn-arrow">→</span>
       </a>
-      <a href="#contact-form" class="nav__cta">お問い合わせ</a>
+      <p class="goal-cta-note">クレジットカード不要・24時間お試し無料</p>
     </div>
-  </nav>
+  </div>
+</div>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero__inner">
-      <div class="hero__text">
-        <p class="hero__eyebrow">パーソナル栄養コーチング</p>
-        <span class="hero__badge">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><line x1="12" y1="13" x2="12" y2="21"/><line x1="9" y1="18" x2="15" y2="18"/></svg>
-          女性専用
-        </span>
-        <h1>栄養士があなたの<br>食事をサポート</h1>
-        <p class="hero__sub">ホルモンバランスや体質を理解した管理栄養士が、毎日オンラインでサポートします。</p>
-        <div class="hero__ctas">
-          <a href="apply.html" class="btn btn--primary">無料で試す</a>
-          <a href="#features" class="btn btn--outline">詳しく見る</a>
-        </div>
-        <p class="hero__note">24時間無料・クレジットカード不要</p>
-        <div class="hero__trust">
-          <span class="hero__trust-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            全員管理栄養士が対応
-          </span>
-          <span class="hero__trust-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            いつでも解約可能
-          </span>
-        </div>
+<div class="mio-layout" id="mio">
+  <div class="mio-phone-panel">
+    <img class="mio-phone-img" src="assets/images/app-screenshot.webp" alt="mioちゃんアプリ画面">
+  </div>
+  <div class="mio-content">
+    <span class="ai-badge">AI Agent</span>
+    <span class="en-label">Meet mioちゃん</span>
+    <h2 class="ja-heading">あなたの体を知りつくした<br>AI栄養コンシェルジュ</h2>
+    <p class="lead" style="margin-bottom:0;">アレルギー・体重・生活習慣…あなたのデータを把握した上で、mioちゃんが気軽に答えてくれます。</p>
+    <div class="mio-feat-list">
+      <div class="mio-feat-row">
+        <span class="mio-feat-num">01</span>
+        <div><h3>24時間いつでも相談できる</h3><p>夜中に「お菓子が食べたくなってきた…」そんな雑談からOK。気兼ねなく話しかけられるコンシェルジュ。</p></div>
       </div>
-      <div class="hero__visual">
-        <div class="hero__image-wrap">
-          <img src="assets/images/hero-nutritionist.jpg" alt="管理栄養士" loading="eager" width="640" height="427" style="max-width:100%;height:auto;">
-        </div>
+      <div class="mio-feat-row">
+        <span class="mio-feat-num">02</span>
+        <div><h3>アレルギー・嫌いなものを把握</h3><p>登録したアレルギー情報を記憶して、精度の高い献立提案やアドバイスをしてくれます。</p></div>
+      </div>
+      <div class="mio-feat-row">
+        <span class="mio-feat-num">03</span>
+        <div><h3>献立提案・食事記録もおまかせ</h3><p>「今日何食べよう？」その気分や現在の体重に合わせて最適な献立を立てます。</p></div>
       </div>
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- FEATURES -->
-  <section id="features" class="section">
-    <div class="container">
-      <span class="section__eyebrow">Features</span>
-      <h2 class="section__title">3つの特徴</h2>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-card__icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-            </svg>
-          </div>
-          <h3>栄養士とチャット</h3>
-          <p>質問や相談をいつでも気軽に。あなたのペースで、あなたのライフスタイルに合わせた提案がもらえます。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-card__icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
-            </svg>
-          </div>
-          <h3>食事記録から自動分析</h3>
-          <p>写真を撮るだけで栄養価を自動計算。毎日の食事がグラフで見えて、改善ポイントが一目瞭然。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-card__icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-          </div>
-          <h3>習慣改善のサポート</h3>
-          <p>短期的なテクニックではなく、続く食習慣へ。小さな成功の積み重ねで、自然な変化を実現します。</p>
-        </div>
+<div class="split split--reverse">
+  <div class="split__photo" style="background-image:url('assets/images/hero-woman-phone2.webp');background-position:center top;background-size:cover;"></div>
+  <div class="split__content" style="background:var(--greige);">
+    <span class="en-label">Your Dedicated Dietitian</span>
+    <h2 class="ja-heading">あなた専属の管理栄養士が<br>なりたい自分をサポート</h2>
+    <p class="lead" style="margin-bottom:40px;">あなたの体質・生活リズム・気持ちをまるごと理解した栄養士が、ずっと担当。食事指導だけでなく、体調や気分の変化も一緒に追いかけながら伴走します。</p>
+    <div class="features-list">
+      <div class="feature-item">
+        <span class="feature-num">01</span>
+        <div><h3>毎回ゼロから話さなくていい</h3><p>担当者があなたの変化をすべて把握。相談のたびに同じ説明を繰り返す必要がありません。</p></div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">02</span>
+        <div><h3>あなただけの食事プラン</h3><p>PMS・更年期・産後など女性特有の体の変化を深く理解した、あなた専用のプランを提案します。</p></div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">03</span>
+        <div><h3>目標まで一緒に走る</h3><p>体重だけでなく、体型・体調・気持ちの変化も一緒に追いかけて、なりたい自分まで伴走します。</p></div>
       </div>
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- HOW IT WORKS -->
-  <section class="section section--alt">
-    <div class="container--sm">
-      <span class="section__eyebrow">How it works</span>
-      <h2 class="section__title">シンプルな3ステップ</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="step__spine">
-            <div class="step__num">1</div>
-            <div class="step__line"></div>
-          </div>
-          <div class="step__body">
-            <h3>プロフィール登録</h3>
-            <p>目標と現在の食習慣を教えてください。あなたにぴったりな栄養士がマッチングされます。</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step__spine">
-            <div class="step__num">2</div>
-            <div class="step__line"></div>
-          </div>
-          <div class="step__body">
-            <h3>毎日の食事を記録</h3>
-            <p>朝昼晩、気軽に写真か入力。栄養価が自動で計算され、リアルタイムで改善提案が届きます。</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step__spine">
-            <div class="step__num">3</div>
-            <div class="step__line"></div>
-          </div>
-          <div class="step__body">
-            <h3>栄養士とチャット相談</h3>
-            <p>わからないことや上手くいかないことも。栄養士があなたに寄り添い、一緒に続ける方法を見つけます。</p>
-          </div>
-        </div>
+<div class="sec sec--greige">
+  <div class="container">
+    <span class="en-label">Why miomio</span>
+    <h2 class="ja-heading">他のサービスとの違い</h2>
+    <p class="lead" style="margin-bottom:0;">LINEだとプライベートが混ざる。AIと人間の専門家が連携するのはmiomioだけ。</p>
+    <div class="comp-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="text-align:left;width:180px;"></th>
+            <th class="col-m-head">miomio</th>
+            <th>他社 A</th>
+            <th>他社 B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>AIコンシェルジュ</td><td class="col-m"><span class="check">✓ mioちゃん</span></td><td class="muted">—</td><td class="muted">—</td></tr>
+          <tr><td>コミュニケーション</td><td class="col-m">専用アプリ</td><td style="color:#9a8e88">LINE</td><td style="color:#9a8e88">LINE</td></tr>
+          <tr><td>担当者の資格</td><td class="col-m">管理栄養士（国家資格）</td><td style="color:#9a8e88">資格なしの場合あり</td><td style="color:#9a8e88">資格なしの場合あり</td></tr>
+          <tr><td>女性専用</td><td class="col-m"><span class="check">✓</span></td><td class="muted">×</td><td class="muted">×</td></tr>
+          <tr><td>無料体験</td><td class="col-m">24時間（カード不要）</td><td style="color:#9a8e88">なし</td><td style="color:#9a8e88">要登録</td></tr>
+          <tr><td>月額（税込）</td><td class="col-m">¥5,500〜</td><td style="color:#9a8e88">¥21,780〜</td><td style="color:#9a8e88">¥39,800〜</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="sec sec--cream" id="pricing">
+  <div class="container">
+    <span class="en-label">Pricing</span>
+    <h2 class="ja-heading">シンプルな料金</h2>
+    <div class="pricing-grid">
+      <div class="p-card">
+        <span class="p-card__tag">Free Trial</span>
+        <div class="p-card__name">24時間お試し</div>
+        <div class="p-card__amount free">無料</div>
+        <div class="p-card__period">/ 24時間</div>
+        <ul>
+          <li>食事・体重の記録</li>
+          <li>mioちゃんとチャット</li>
+          <li>管理栄養士との相談</li>
+          <li>栄養指導レポート</li>
+        </ul>
+        <a class="btn-plan btn-plan--border" href="apply.html">今すぐ始める</a>
+      </div>
+      <div class="p-card">
+        <span class="p-card__tag">Light</span>
+        <div class="p-card__name">ライト</div>
+        <div class="p-card__amount">¥5,500</div>
+        <div class="p-card__period">/月（税込）</div>
+        <ul>
+          <li>食事記録と自動分析</li>
+          <li>mioちゃん 月20回</li>
+          <li>管理栄養士 月4回チャット</li>
+          <li>栄養指導レポート（月1回）</li>
+        </ul>
+        <a class="btn-plan btn-plan--border" href="apply.html">このプランで始める</a>
+      </div>
+      <div class="p-card p-card--featured">
+        <span class="p-card__tag">Premium</span>
+        <div class="p-card__name">プレミアム</div>
+        <div class="p-card__amount">¥16,800</div>
+        <div class="p-card__period">/月（税込）</div>
+        <ul>
+          <li>食事記録と自動分析</li>
+          <li>mioちゃん 無制限</li>
+          <li>管理栄養士 無制限チャット</li>
+          <li>ビデオ相談（月2回・各30分）</li>
+          <li>メンタルケア・モチベーション支援</li>
+        </ul>
+        <a class="btn-plan btn-plan--light" href="apply.html">このプランで始める</a>
       </div>
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- FOR WHOM -->
-  <section class="section section--alt">
-    <div class="container--md">
-      <span class="section__eyebrow">For You</span>
-      <h2 class="section__title">こんな方におすすめ</h2>
-      <div class="forwhom-grid">
-        <div class="forwhom-card">
-          <div class="forwhom-card__icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <h3>ダイエット目的の方</h3>
-          <p>「痩せたいけれど何から始めればいいか分からない」「食事制限が続かない」そんな方に。管理栄養士が一緒に、無理なく続けられる食習慣をつくります。</p>
-        </div>
-        <div class="forwhom-card">
-          <div class="forwhom-card__icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          </div>
-          <h3>お子様のアレルギーが心配な方</h3>
-          <p>「何を食べさせれば安全か分からない」「アレルギーでも栄養バランスを保ちたい」そんな保護者の方に。食材選びから献立まで、専門家が丁寧にサポートします。</p>
-        </div>
-        <div class="forwhom-card">
-          <div class="forwhom-card__icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <h3>運動パフォーマンスを上げたい方</h3>
-          <p>「ランニングやヨガをもっと活かしたい」「筋トレの効果を食事でも高めたい」そんな方に。女性の体に合わせた栄養戦略で、理想の体づくりをサポートします。</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="cta-sec">
+  <span class="en-label">Get Started</span>
+  <h2>まず気軽に、<br>mioちゃんと雑談してみませんか</h2>
+  <p>24時間の無料体験。クレジットカード不要、いつでもキャンセル可。女性専用。</p>
+  <a class="btn-cta" href="apply.html">24時間無料で試す</a>
+  <span class="cta-note">© miomio — 女性専用 管理栄養コーチング</span>
+</div>
 
-  <!-- PROGRAMS -->
-  <section id="programs" class="section">
-    <div class="container--md">
-      <span class="section__eyebrow">Programs</span>
-      <h2 class="section__title">目的別プログラム</h2>
-      <p class="section__lead">あなたのゴールに合わせた、専門的なアプローチで伴走します。</p>
-
-      <div class="prog-tabs" role="tablist">
-        <button class="prog-tab prog-tab--active" role="tab" data-panel="health" aria-selected="true">
-          <span class="prog-tab__icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          </span>
-          <span class="prog-tab__label">体質改善・<br>アレルギー対応</span>
-          <span class="prog-tab__en">Health &amp; Wellness</span>
-        </button>
-        <button class="prog-tab" role="tab" data-panel="diet" aria-selected="false">
-          <span class="prog-tab__icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </span>
-          <span class="prog-tab__label">ダイエット・<br>減量</span>
-          <span class="prog-tab__en">Diet &amp; Weight Loss</span>
-        </button>
-        <button class="prog-tab" role="tab" data-panel="sports" aria-selected="false">
-          <span class="prog-tab__icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </span>
-          <span class="prog-tab__label">スポーツ<br>パフォーマンス向上</span>
-          <span class="prog-tab__en">Sports &amp; Performance</span>
-        </button>
-      </div>
-
-      <div class="prog-panels">
-        <!-- Health & Wellness -->
-        <div class="prog-panel prog-panel--active" id="panel-health" role="tabpanel">
-          <blockquote class="prog-voice">「何を食べると調子が悪くなるのか知りたい」「体調不良を根本から治したい」</blockquote>
-          <p class="prog-approach">症状と食事の因果関係を一緒に探し出す、細やかなヒアリングと分析でサポートします。</p>
-          <div class="prog-features">
-            <div class="prog-feature">
-              <div class="prog-feature__icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-              </div>
-              <h4>体調メモ機能</h4>
-              <p>食事記録に加え、胃もたれ・肌荒れ・疲労感などをチェックボックスで記録。食事と体調の相関パターンを可視化します。</p>
-            </div>
-            <div class="prog-feature">
-              <div class="prog-feature__icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-              </div>
-              <h4>NG食材・アレルギー登録</h4>
-              <p>プロフィールに登録したNG食材を、管理栄養士のダッシュボードで常にハイライト表示。見落としのない万全のサポートを実現します。</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Diet & Weight Loss -->
-        <div class="prog-panel" id="panel-diet" role="tabpanel">
-          <blockquote class="prog-voice">「痩せたいけれど続かない」「つい食べてしまって自己嫌悪に陥る」</blockquote>
-          <p class="prog-approach">否定せず、小さな成功体験を褒めて伸ばす。メンタルサポートと食事指導を組み合わせたアプローチで、継続できる習慣をつくります。</p>
-          <div class="prog-features">
-            <div class="prog-feature">
-              <div class="prog-feature__icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-              </div>
-              <h4>スモールステップ目標</h4>
-              <p>「まずは夜の炭水化物を少し減らす」など、達成しやすい目標を管理栄養士が設定。小さな成功を積み重ねながら、無理なく習慣を変えていきます。</p>
-            </div>
-            <div class="prog-feature">
-              <div class="prog-feature__icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </div>
-              <h4>リカバリー提案</h4>
-              <p>食べすぎてしまった翌日に、チャットで具体的なリセット方法を優しく提案。失敗を責めず、自己嫌悪のサイクルから抜け出す習慣づくりをサポートします。</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sports & Performance -->
-        <div class="prog-panel" id="panel-sports" role="tabpanel">
-          <blockquote class="prog-voice">「ランニングのタイムを縮めたい」「ヨガやピラティスの質を高めたい」「筋トレの効果をもっと出したい」</blockquote>
-          <p class="prog-approach">女性の体のサイクルやホルモンバランスを考慮した、科学的な栄養指導。トレーニングの効果を食事から最大化します。</p>
-          <div class="prog-features">
-            <div class="prog-feature">
-              <div class="prog-feature__icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              </div>
-              <h4>タイミング特化の記録</h4>
-              <p>「運動前」「運動後」といった特定タイミングの栄養摂取（プロテイン・カーボなど）を記録・評価。あなたのルーティンに最適化した栄養戦略を構築します。</p>
-            </div>
-            <div class="prog-feature">
-              <div class="prog-feature__icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-              </div>
-              <h4>PFCバランスの可視化</h4>
-              <p>タンパク質・脂質・炭水化物のマクロ栄養素を管理栄養士が算出し、グラフでフィードバック。数値で確認しながら、理想の体づくりを進められます。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING -->
-  <section id="pricing" class="section">
-    <div class="container--md">
-      <span class="section__eyebrow">Pricing</span>
-      <h2 class="section__title">シンプルな料金</h2>
-      <div class="pricing-grid">
-        <div class="plan">
-          <h3>24時間お試し</h3>
-          <p class="plan__desc">まずは体験してみたい方に</p>
-          <div class="plan__price">
-            <span class="plan__amount" style="font-size:2rem;">無料</span>
-            <span class="plan__period">/ 24時間</span>
-          </div>
-          <a href="apply.html" class="btn btn--outline">今すぐ始める</a>
-          <ul class="plan__features">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>食事記録</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>体重・体組成の記録</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>栄養士チャット相談</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>栄養指導レポート</li>
-          </ul>
-        </div>
-        <div class="plan">
-          <h3>ライト</h3>
-          <p class="plan__desc">気軽に始めたい方に</p>
-          <div class="plan__price">
-            <span class="plan__amount">¥5,500</span>
-            <span class="plan__period">/月（税込）</span>
-          </div>
-          <p style="font-size:12px;opacity:.7;margin:4px 0 12px;">iOSアプリ（App Store）でのご契約：¥5,800（税込）</p>
-          <a href="apply.html" class="btn btn--outline">このプランで始める</a>
-          <ul class="plan__features">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>食事記録と自動分析</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>栄養士との月20回チャット相談</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>栄養指導レポート（月1回）</li>
-          </ul>
-        </div>
-        <div class="plan plan--featured">
-          <span class="plan__badge">おすすめ</span>
-          <h3>プレミアム</h3>
-          <p class="plan__desc">本気で習慣を変えたい方に</p>
-          <div class="plan__price">
-            <span class="plan__amount">¥16,800</span>
-            <span class="plan__period">/月（税込）</span>
-          </div>
-          <p style="font-size:12px;opacity:.7;margin:4px 0 12px;">iOSアプリ（App Store）でのご契約：¥17,800（税込）</p>
-          <a href="apply.html" class="btn btn--primary">このプランで始める</a>
-          <ul class="plan__features">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>食事記録と自動分析</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>栄養士との無制限チャット相談</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>月2回（各30分）のビデオコンサルティング</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>個別栄養指導プラン作成</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>優先サポート</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section section--alt">
-    <div class="container--sm">
-      <span class="section__eyebrow">FAQ</span>
-      <h2 class="section__title">よくある質問</h2>
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-header" aria-expanded="false">
-            本当に食事が変わりますか？
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-body">
-            <p>栄養知識ではなく「習慣」が変わることを大切にしています。多くのユーザーが3ヶ月で食事への考え方が変わったと報告されています。</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-header" aria-expanded="false">
-            忙しくて毎日記録できるか不安です
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-body">
-            <p>大丈夫です。写真を撮るだけで自動計算。完璧を目指さず「続けること」が大事。栄養士が一緒に工夫をサポートします。</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-header" aria-expanded="false">
-            医学的なアドバイスはもらえますか？
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-body">
-            <p>当アプリの栄養士は全員管理栄養士です。ただし医学的診断や治療は医師にご相談ください。日々の栄養相談は安心してご利用いただけます。</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-header" aria-expanded="false">
-            キャンセルや退会はできますか？
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-body">
-            <p>いつでもできます。解約金はありません。ただし次の請求日の24時間前までにお手続きください。</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-header" aria-expanded="false">
-            男性も受けられますか？
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-body">
-            <p>本サービスは女性専用となっております。男性のご登録はお受けしておりません。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta-section">
-    <div class="container--sm">
-      <h2>あなたの食事を、変えてみませんか</h2>
-      <p>24時間の無料体験。ライトプランと同じ機能をそのまま試せます。<br>女性専用サービスだから、安心して相談できます。</p>
-      <div class="cta__buttons">
-        <a href="apply.html" class="btn btn--white">無料で試す</a>
-        <a href="#contact-form" class="btn btn--ghost-white">質問がある</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT FORM -->
-  <section id="contact-form" class="section">
-    <div class="container--sm">
-      <span class="section__eyebrow">Contact</span>
-      <h2 class="section__title">お問い合わせ</h2>
-      <p class="contact__sub">ご質問・ご相談はお気軽にどうぞ。通常1〜2営業日以内にご返信いたします。</p>
-      <form class="contact-form" id="contactForm" novalidate>
-        <div class="form-group">
-          <label for="c-name">お名前</label>
-          <input type="text" id="c-name" name="お名前" required placeholder="山田 花子" autocomplete="name">
-        </div>
-        <div class="form-group">
-          <label for="c-email">メールアドレス</label>
-          <input type="email" id="c-email" name="email" required placeholder="example@email.com" autocomplete="email">
-        </div>
-        <div class="form-group">
-          <label for="c-message">メッセージ</label>
-          <textarea id="c-message" name="メッセージ" required rows="5" placeholder="ご質問内容をご記入ください"></textarea>
-        </div>
-        <button type="submit" class="btn btn--primary form-submit" id="contactSubmitBtn">送信する</button>
-        <p class="form-notice">送信いただいた情報はお問い合わせ対応以外には使用しません。</p>
-        <p class="form-success" id="contactSuccess" style="display:none;color:var(--primary);font-weight:600;margin-top:16px;">送信しました。1〜2営業日以内にご返信いたします。</p>
-        <p class="form-error" id="contactError" style="display:none;color:#c0392b;font-size:13px;margin-top:12px;">送信に失敗しました。時間をおいて再度お試しください。</p>
-      </form>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <a href="/" class="logo">
-            <img src="assets/images/logo.svg" alt="miomio" class="logo__img logo__img--sm">
-          </a>
-          <p>栄養士とのチャットで、毎日の食事がサポートされる。</p>
-        </div>
-        <div class="footer__col">
-          <h4>サービス</h4>
-          <ul>
-            <li><a href="#pricing">料金</a></li>
-            <li><a href="#features">機能</a></li>
-            <li><a href="#">ブログ</a></li>
-          </ul>
-        </div>
-        <div class="footer__col">
-          <h4>サポート</h4>
-          <ul>
-            <li><a href="#">ヘルプセンター</a></li>
-            <li><a href="privacy.html">プライバシーポリシー</a></li>
-            <li><a href="terms.html">利用規約</a></li>
-          </ul>
-        </div>
-        <div class="footer__col">
-          <h4>その他</h4>
-          <ul>
-            <li><a href="#contact-form">お問い合わせ</a></li>
-            <li><a href="tokusho.html">特定商取引法に基づく表記</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        © 2025 miomio. All rights reserved.
-      </div>
-    </div>
-  </footer>
-
-  <script src="assets/js/main.js?v=2"></script>
+<script>
+const GOALS=[
+  {label:'スポーツ特化プランで始める',param:'sports'},
+  {label:'ダイエット特化プランで始める',param:'diet'},
+  {label:'体質改善プランで始める',param:'allergy'},
+];
+function switchGoal(idx){
+  document.querySelectorAll('.goal-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  document.querySelectorAll('.goal-panel').forEach((p,i)=>p.classList.toggle('active',i===idx));
+  const btn=document.getElementById('goalBtn');
+  btn.childNodes[0].textContent='\n        '+GOALS[idx].label+'\n        ';
+  btn.href='apply.html?goal='+GOALS[idx].param;
+}
+</script>
 </body>
 </html>
