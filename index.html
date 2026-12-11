@@ -277,7 +277,7 @@ nav{
 .comp-table td:first-child{text-align:left;color:var(--fg-2);padding-left:0;}
 .col-m{background:var(--cream);}
 .col-m-head{background:var(--cream);font-family:var(--serif)!important;font-size:1rem!important;font-weight:400!important;color:var(--fg)!important;letter-spacing:0.04em;}
-.check{color:var(--rose);font-weight:400;}
+.check{color:var(--rose);font-weight:400;white-space:nowrap;}
 .muted{color:var(--border);}
 
 /* ── PRICING ── */
@@ -339,6 +339,11 @@ nav{
   .split--reverse .split__photo,.split--reverse .split__content{order:unset;}
   .pricing-grid{grid-template-columns:1fr;}
   .cta-content{padding:56px 32px;margin-left:0;max-width:100%;}
+  .comp-table{min-width:unset!important;table-layout:fixed;}
+  .comp-table th:first-child{width:36%!important;}
+  .comp-table th,.comp-table td{padding:10px 6px;font-size:11px;}
+  .comp-table td:first-child{padding-left:0;font-size:11px;}
+  .comp-table thead th{font-size:10px;padding-bottom:10px;}
 }
 </style>
 </head>
