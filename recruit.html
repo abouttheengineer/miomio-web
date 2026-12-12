@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理栄養士募集 — miomio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDFAFC;--greige:#ede9e4;--rose:#c46278;
+  --fg:#1a1714;--fg-2:#4a4440;--fg-3:#9a8e88;--border:#ddd8d2;
+  --serif:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  --garamond:"Cormorant Garamond",serif;
+  --sans:"Noto Sans JP","Hiragino Sans",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:#fff;color:var(--fg);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased;}
+
+nav{position:sticky;top:0;z-index:90;padding:0 48px;height:68px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid rgba(0,0,0,0.06);}
+.logo img{height:32px;width:auto;display:block;}
+.nav-links{display:flex;gap:36px;align-items:center;}
+.nav-link{font-size:12px;font-weight:300;color:var(--fg-3);letter-spacing:0.06em;text-decoration:none;}
+.nav-cta{font-size:12px;font-weight:400;letter-spacing:0.06em;border:1px solid var(--fg);color:var(--fg);padding:9px 24px;border-radius:999px;text-decoration:none;}
+
+.page-hero{background:var(--greige);padding:96px 48px 80px;text-align:center;}
+.page-hero-en{font-family:var(--garamond);font-size:12px;letter-spacing:0.22em;color:var(--fg-3);display:block;margin-bottom:20px;}
+.page-hero-heading{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:400;letter-spacing:0.06em;color:var(--fg);line-height:1.6;margin-bottom:16px;}
+.page-hero-sub{font-size:14px;color:var(--fg-2);line-height:2;max-width:560px;margin:0 auto;}
+
+.container{max-width:800px;margin:0 auto;padding:0 48px;}
+
+/* ── Point section ── */
+.point-sec{padding:96px 48px;}
+.section-en{font-family:var(--garamond);font-size:11px;letter-spacing:0.22em;color:var(--fg-3);display:block;margin-bottom:12px;text-align:center;}
+.section-heading{font-family:var(--serif);font-size:clamp(1.2rem,2vw,1.6rem);font-weight:400;color:var(--fg);letter-spacing:0.06em;text-align:center;margin-bottom:56px;}
+.point-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.point-card{padding:32px 24px;border:1px solid var(--border);border-radius:16px;text-align:center;}
+.point-num{font-family:var(--garamond);font-size:28px;color:var(--fg-3);display:block;margin-bottom:16px;}
+.point-title{font-family:var(--serif);font-size:1rem;font-weight:400;color:var(--fg);letter-spacing:0.04em;margin-bottom:12px;}
+.point-body{font-size:13px;color:var(--fg-2);line-height:1.9;}
+
+/* ── Requirements ── */
+.req-sec{background:var(--greige);padding:96px 48px;}
+.req-list{max-width:640px;margin:0 auto;}
+.req-item{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--border);}
+.req-item:first-child{border-top:1px solid var(--border);}
+.req-label{font-family:var(--garamond);font-size:11px;letter-spacing:0.14em;color:var(--fg-3);min-width:100px;padding-top:2px;}
+.req-text{font-size:13px;color:var(--fg-2);line-height:1.9;}
+
+/* ── CTA ── */
+.recruit-cta{padding:96px 48px;text-align:center;border-top:1px solid var(--border);}
+.recruit-cta-heading{font-family:var(--serif);font-size:clamp(1.2rem,2vw,1.6rem);font-weight:400;color:var(--fg);letter-spacing:0.04em;margin-bottom:16px;}
+.recruit-cta-sub{font-size:13px;color:var(--fg-2);line-height:1.9;margin-bottom:36px;}
+.btn-apply{display:inline-block;background:var(--fg);color:#fff;padding:16px 52px;border-radius:999px;font-size:13px;letter-spacing:0.08em;text-decoration:none;transition:opacity 0.15s;}
+.btn-apply:hover{opacity:0.8;}
+.btn-apply-note{font-size:11px;color:var(--fg-3);margin-top:14px;display:block;}
+
+/* ── Site Footer ── */
+.site-footer{background:#fff;border-top:1px solid var(--border);padding:72px 48px 40px;text-align:center;}
+.site-footer-logo{height:28px;width:auto;display:block;margin:0 auto 40px;}
+.site-footer-nav{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-bottom:32px;}
+.site-footer-nav a{font-size:12px;color:var(--fg-3);text-decoration:none;letter-spacing:0.06em;}
+.site-footer-nav a:hover{color:var(--fg);}
+.site-footer-app{margin-bottom:40px;}
+.site-footer-app img{height:36px;width:auto;}
+.site-footer-sub{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:32px;}
+.site-footer-sub a{font-size:11px;color:var(--fg-3);text-decoration:none;}
+.site-footer-divider{border:none;border-top:1px solid var(--border);margin:0 0 24px;}
+.site-footer-bottom{display:flex;justify-content:space-between;align-items:center;}
+.site-footer-copy{font-size:11px;color:var(--fg-3);}
+.site-footer-sns{font-family:var(--garamond);font-size:11px;letter-spacing:0.14em;color:var(--fg-3);display:flex;align-items:center;gap:8px;text-decoration:none;}
+.site-footer-sns:hover{color:var(--fg);}
+
+@media(max-width:768px){
+  nav{padding:0 24px;}
+  .nav-links{display:none;}
+  .page-hero{padding:72px 24px 56px;}
+  .point-sec,.req-sec,.recruit-cta{padding:72px 24px;}
+  .point-grid{grid-template-columns:1fr;gap:20px;}
+  .site-footer{padding:56px 24px 32px;}
+  .site-footer-bottom{flex-direction:column;gap:16px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="miomio"></a>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html#features">サービスの特徴</a>
+    <a class="nav-link" href="index.html#pricing">料金プラン</a>
+    <a class="nav-link" href="index.html#faq">よくある質問</a>
+  </div>
+  <a class="nav-cta" href="apply.html">無料相談する</a>
+</nav>
+
+<div class="page-hero">
+  <span class="page-hero-en">For Registered Dietitians</span>
+  <h1 class="page-hero-heading">管理栄養士として、<br>miomioで活躍しませんか。</h1>
+  <p class="page-hero-sub">オンラインで、あなたのペースに合わせて働けます。<br>食の力でより多くの女性の日常をサポートしましょう。</p>
+</div>
+
+<div class="point-sec">
+  <span class="section-en">Why miomio</span>
+  <h2 class="section-heading">miomioで働く６つの魅力</h2>
+  <div class="point-grid">
+    <div class="point-card">
+      <span class="point-num">01</span>
+      <h3 class="point-title">リモートワーク可</h3>
+      <p class="point-body">月1回の出社以外は自宅から働けます。育児や副業との両立もしやすい環境です。</p>
+    </div>
+    <div class="point-card">
+      <span class="point-num">02</span>
+      <h3 class="point-title">好きな時間に働ける</h3>
+      <p class="point-body">勤務時間の指定はありません。担当がついたら原則2日以内の返信を推奨。朝型・夜型どちらでも働けます。</p>
+    </div>
+    <div class="point-card">
+      <span class="point-num">03</span>
+      <h3 class="point-title">専用アプリで効率化</h3>
+      <p class="point-body">miomio専用アプリで記録・相談・レポートが一元管理。事務作業の負担を最小限に抑えます。</p>
+    </div>
+    <div class="point-card">
+      <span class="point-num">04</span>
+      <h3 class="point-title">PC貸与あり</h3>
+      <p class="point-body">希望者には業務用PCを貸与します。</p>
+    </div>
+    <div class="point-card">
+      <span class="point-num">05</span>
+      <h3 class="point-title">歩合給54%の高還元率</h3>
+      <p class="point-body">担当顧客のプラン料金の約54%を報酬として還元。担当人数が増えるほど収入も増える歩合制です。</p>
+    </div>
+    <div class="point-card">
+      <span class="point-num">06</span>
+      <h3 class="point-title">社内イベントに無料参加</h3>
+      <p class="point-body">ホットヨガやストレッチなど、社内で開催するウェルネスイベントに無料で参加できます。</p>
+    </div>
+  </div>
+</div>
+
+<div class="req-sec">
+  <span class="section-en">Requirements</span>
+  <h2 class="section-heading">応募要件</h2>
+  <div class="req-list">
+    <div class="req-item">
+      <span class="req-label">必須</span>
+      <span class="req-text">管理栄養士の資格をお持ちの方</span>
+    </div>
+    <div class="req-item">
+      <span class="req-label">勤務形態</span>
+      <span class="req-text">業務委託（副業・フリーランス歓迎）</span>
+    </div>
+    <div class="req-item">
+      <span class="req-label">稼働時間</span>
+      <span class="req-text">勤務時間の指定なし。担当がついたら原則2日以内の返信を推奨。</span>
+    </div>
+    <div class="req-item">
+      <span class="req-label">勤務場所</span>
+      <span class="req-text">月1回出社＋リモート。希望者にはPC貸与あり。</span>
+    </div>
+    <div class="req-item">
+      <span class="req-label">歓迎</span>
+      <span class="req-text">ダイエット・スポーツ栄養・女性の健康に興味がある方</span>
+    </div>
+  </div>
+</div>
+
+<div class="recruit-cta">
+  <h2 class="recruit-cta-heading">まずはお気軽にご連絡ください。</h2>
+  <p class="recruit-cta-sub">ご不明な点はお問い合わせよりお気軽にどうぞ。<br>選考フローなど詳細はメールにてご案内します。</p>
+  <a class="btn-apply" href="mailto:info@miomio-life.com">応募・お問い合わせ</a>
+  <span class="btn-apply-note">info@miomio-life.com</span>
+</div>
+
+<footer class="site-footer">
+  <img class="site-footer-logo" src="assets/images/logo.svg" alt="miomio">
+  <nav class="site-footer-nav">
+    <a href="index.html">トップ</a>
+    <a href="index.html#pricing">料金プラン</a>
+    <a href="features.html">miomioの特徴</a>
+    <a href="index.html#faq">よくある質問</a>
+    <a href="apply.html">無料相談する</a>
+  </nav>
+  <div class="site-footer-app">
+    <a href="https://apps.apple.com/app/miomio/id6811325968">
+      <img src="assets/images/appstore-badge.svg" alt="App Storeからダウンロード">
+    </a>
+  </div>
+  <div class="site-footer-sub">
+    <a href="#">プライバシーポリシー</a>
+    <a href="#">特定商取引法に基づく表記</a>
+    <a href="#">会社概要</a>
+  </div>
+  <hr class="site-footer-divider">
+  <div class="site-footer-bottom">
+    <a href="https://www.instagram.com/miomio_lifeday/?hl=ja" target="_blank" rel="noopener" class="site-footer-sns">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      FOLLOW US
+    </a>
+    <span class="site-footer-copy">© miomio — 女性専用 管理栄養コーチング</span>
+  </div>
+</footer>
+
+</body>
+</html>
