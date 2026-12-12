@@ -9,7 +9,7 @@
 <style>
 :root {
   --rose:    #c46278;
-  --cream:   #f8f5f2;
+  --cream:   #FDFAFC;
   --greige:  #ede9e4;
   --gold:    #c8b48a;
   --gold-bg: rgba(200,180,138,0.88);
@@ -36,7 +36,7 @@ nav{
 }
 .logo img{height:32px;width:auto;display:block;}
 .nav-links{display:flex;gap:36px;align-items:center;}
-.nav-link{font-size:12px;font-weight:300;color:var(--fg-3);letter-spacing:0.06em;text-decoration:none;}
+.nav-link{font-size:12px;font-weight:400;color:var(--fg-3);letter-spacing:0.06em;text-decoration:none;}
 .nav-cta{
   font-size:12px;font-weight:400;letter-spacing:0.06em;
   border:1px solid var(--fg);color:var(--fg);
@@ -105,7 +105,7 @@ nav{
 }
 .hero__badge-ja{font-size:10px;font-weight:300;color:rgba(255,255,255,0.7);}
 .hero__badge-num{
-  font-family:var(--garamond);font-size:1.5rem;font-weight:400;
+  font-family:var(--sans);font-size:1rem;font-weight:500;
   color:#fff;line-height:1;
 }
 .btn-white{
@@ -132,7 +132,7 @@ nav{
 .ja-heading{
   font-family:var(--serif);
   font-size:clamp(1.6rem,3vw,2.4rem);
-  font-weight:300;letter-spacing:0.04em;line-height:1.5;
+  font-weight:400;letter-spacing:0.04em;line-height:1.5;
   color:var(--fg);margin-bottom:20px;
 }
 .ja-heading--light{color:#f0ece8;}
@@ -145,11 +145,11 @@ nav{
 .features-tagline{
   font-family:var(--serif);
   font-size:clamp(1.4rem,2.6vw,2rem);
-  font-weight:300;letter-spacing:0.04em;
+  font-weight:400;letter-spacing:0.04em;
   color:var(--fg);line-height:1.65;
 }
 .features-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);
+  display:grid;grid-template-columns:repeat(3,1fr);
   gap:0;border-top:1px solid var(--border);
 }
 .feat{padding:40px 28px;border-right:1px solid var(--border);}
@@ -164,10 +164,13 @@ nav{
 }
 .feat__body{font-size:14px;font-weight:400;color:var(--fg-2);line-height:1.9;}
 @media(max-width:860px){
-  .features-sec{padding:72px 24px;}
-  .features-grid{grid-template-columns:1fr 1fr;}
-  .feat{border-right:none;border-bottom:1px solid var(--border);}
-  .feat:nth-child(odd){border-right:1px solid var(--border);}
+  .features-sec{padding:64px 20px;}
+  .features-grid{grid-template-columns:1fr;border-top:none;gap:12px;}
+  .feat{display:grid;grid-template-columns:48px 1fr;grid-template-areas:"num title" "num body";column-gap:16px;row-gap:6px;border:1px solid var(--border);border-radius:14px;padding:28px 24px;}
+  .feat:last-child,.feat:nth-child(odd){border-right:1px solid var(--border);}
+  .feat__num{grid-area:num;font-size:1.8rem;margin-bottom:0;padding-top:2px;}
+  .feat__title{grid-area:title;margin-bottom:0;}
+  .feat__body{grid-area:body;}
 }
 
 /* ── GOAL TABS ── */
@@ -237,7 +240,7 @@ nav{
 /* ── MIOちゃん ── */
 .mio-layout{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:600px;align-items:stretch;}
 .mio-phone-panel{
-  background:var(--greige);
+  background:#fff;
   display:flex;align-items:center;justify-content:center;
   padding:72px 56px;min-height:520px;
 }
@@ -283,29 +286,65 @@ nav{
 /* ── PRICING ── */
 .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:52px;}
 .p-card{background:#fff;padding:40px 32px;display:flex;flex-direction:column;}
-.p-card--featured{background:var(--rose);}
+.p-card--featured{background:#F1B6BA;}
 .p-card__tag{font-family:var(--garamond);font-size:10px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg-3);margin-bottom:20px;display:block;}
-.p-card--featured .p-card__tag{color:rgba(255,255,255,0.6);}
+.p-card--featured .p-card__tag{color:rgba(26,23,20,0.5);}
 .p-card__name{font-family:var(--serif);font-size:1.1rem;font-weight:400;color:var(--fg);margin-bottom:6px;}
-.p-card--featured .p-card__name{color:#fff;}
-.p-card__amount{font-family:var(--garamond);font-size:3rem;font-weight:300;color:var(--fg);line-height:1;margin-bottom:4px;}
-.p-card--featured .p-card__amount{color:#fff;}
-.p-card__amount.free{font-size:2rem;padding-top:0.5rem;}
-.p-card__period{font-size:12px;color:var(--fg-3);margin-bottom:28px;font-weight:300;}
-.p-card--featured .p-card__period{color:rgba(255,255,255,0.6);}
+.p-card--featured .p-card__name{color:var(--fg);}
+.p-card__amount{font-family:var(--sans);font-size:2.6rem;font-weight:500;color:var(--fg);line-height:1;margin-bottom:4px;letter-spacing:-0.01em;}
+.p-card--featured .p-card__amount{color:var(--fg);}
+.p-card__amount.free{font-size:2.2rem;padding-top:0.5rem;}
+.p-card__period{font-size:12px;color:var(--fg-3);margin-bottom:28px;font-weight:400;}
+.p-card--featured .p-card__period{color:var(--fg-3);}
 .p-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;flex:1;}
 .p-card li{font-size:14px;font-weight:400;color:var(--fg-2);display:flex;gap:10px;align-items:flex-start;}
-.p-card--featured li{color:rgba(255,255,255,0.85);}
+.p-card--featured li{color:var(--fg-2);}
 .p-card li::before{content:"—";color:var(--border);flex-shrink:0;}
-.p-card--featured li::before{color:rgba(255,255,255,0.4);}
+.p-card--featured li::before{color:var(--border);}
 .btn-plan{display:block;text-align:center;padding:12px;border-radius:999px;font-size:12px;font-weight:400;letter-spacing:0.06em;margin-top:28px;text-decoration:none;}
 .btn-plan--border{border:1px solid var(--border);color:var(--fg-2);}
-.btn-plan--light{background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);color:#fff;}
+.btn-plan--light{background:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.7);color:var(--fg);}
+
+/* ── WORRY ── */
+.worry-sec{background:var(--greige);padding:96px 0 80px;}
+.worry-sec .container{text-align:center;margin-bottom:48px;}
+.worry-stage{position:relative;min-height:560px;max-width:960px;margin:0 auto;padding:0 24px;}
+.worry-woman{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;}
+.worry-woman-img{width:220px;height:220px;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block;box-shadow:0 8px 40px rgba(0,0,0,0.10);border:5px solid rgba(255,255,255,0.9);}
+.worry-bubble{position:absolute;width:220px;background:rgba(255,255,255,0.80);border-radius:60% 40% 60% 40% / 50% 60% 40% 50%;padding:28px 24px;text-align:center;}
+.worry-bubble--top{left:120px;top:32px;}
+.worry-bubble--left{right:120px;top:32px;}
+.worry-bubble--right{left:120px;bottom:32px;}
+.worry-bubble--btm-l{right:120px;bottom:32px;}
+.worry-deco{font-size:16px;margin-bottom:8px;display:block;color:var(--rose);opacity:0.55;letter-spacing:0.2em;}
+.worry-q{font-family:var(--serif);font-size:13px;font-weight:400;color:var(--fg);line-height:1.7;margin-bottom:10px;letter-spacing:0.03em;}
+.worry-a{font-size:12px;font-weight:400;color:var(--fg-2);line-height:1.9;letter-spacing:0.02em;}
+
+/* ── FAQ ── */
+.faq-sec{padding:104px 80px;background:#fff;}
+.faq-list{max-width:720px;margin:48px auto 0;}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-item:first-child{border-top:1px solid var(--border);}
+.faq-q{
+  width:100%;background:none;border:none;cursor:pointer;
+  padding:24px 0;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--serif);font-size:1rem;font-weight:400;
+  color:var(--fg);letter-spacing:0.03em;text-align:left;gap:16px;
+}
+.faq-icon{flex-shrink:0;font-size:20px;color:var(--fg-3);transition:transform 0.25s;line-height:1;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{
+  display:none;
+  font-size:14px;font-weight:400;color:var(--fg-2);
+  line-height:1.9;padding-bottom:24px;max-width:600px;
+}
+.faq-item.open .faq-a{display:block;}
 
 /* ── CTA ── */
-.cta-sec{background:var(--greige);padding:96px 80px;text-align:center;}
+.cta-sec{background:#F1B6BA;padding:96px 80px;text-align:center;}
 .cta-sec h2{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:400;color:var(--fg);line-height:1.6;letter-spacing:0.04em;margin-bottom:14px;}
-.cta-sec p{font-size:14px;color:var(--fg-3);margin-bottom:36px;line-height:1.9;}
+.cta-sec p{font-size:14px;color:var(--fg-2);margin-bottom:36px;line-height:1.9;}
 .btn-cta{display:inline-block;background:var(--fg);color:#fff;padding:16px 52px;border-radius:999px;font-size:13px;font-weight:400;letter-spacing:0.08em;text-decoration:none;transition:opacity 0.15s;}
 .btn-cta:hover{opacity:0.8;}
 .cta-note{font-size:11px;color:var(--fg-3);margin-top:14px;display:block;letter-spacing:0.04em;}
@@ -337,6 +376,10 @@ nav{
   .split__photo{min-height:300px;}
   .mio-content,.split__content{padding:48px 24px;}
   .split--reverse .split__photo,.split--reverse .split__content{order:unset;}
+  .worry-stage{position:static;min-height:auto;padding:0 24px;display:flex;flex-direction:column;gap:12px;}
+  .worry-woman{position:static;transform:none;width:140px;margin:0 auto;order:-1;}
+  .worry-woman-img{width:140px;height:140px;}
+  .worry-bubble{position:static;width:100%;border-radius:20px;text-align:left;padding:20px 20px;transform:none!important;}
   .pricing-grid{grid-template-columns:1fr;}
   .cta-content{padding:56px 32px;margin-left:0;max-width:100%;}
   .comp-table{min-width:unset!important;table-layout:fixed;}
@@ -344,6 +387,8 @@ nav{
   .comp-table th,.comp-table td{padding:10px 6px;font-size:11px;}
   .comp-table td:first-child{padding-left:0;font-size:11px;}
   .comp-table thead th{font-size:10px;padding-bottom:10px;}
+  .faq-sec{padding:72px 24px;}
+  .faq-list{margin-top:36px;}
 }
 </style>
 </head>
@@ -352,9 +397,9 @@ nav{
 <nav>
   <a class="logo" href="#"><img src="assets/images/logo.svg" alt="miomio"></a>
   <div class="nav-links">
-    <a class="nav-link" href="#features">サービスについて</a>
-    <a class="nav-link" href="#mio">mioちゃん</a>
-    <a class="nav-link" href="#pricing">料金</a>
+    <a class="nav-link" href="#features">サービスの特徴</a>
+    <a class="nav-link" href="#pricing">料金プラン</a>
+    <a class="nav-link" href="#faq">よくある質問</a>
   </div>
   <a class="nav-cta" href="apply.html">無料相談する</a>
 </nav>
@@ -363,15 +408,17 @@ nav{
   <div class="hero__left">
     <span class="hero__eyebrow">Personal Nutrition Concierge</span>
     <h1>管理栄養士の<br>オンライン<br>栄養サポート</h1>
-    <p class="hero__sub">担当の管理栄養士があなた専属でしっかりサポート。AIコンシェルジュ「mioちゃん」が24時間対応。女性専用サービスです。</p>
+    <p class="hero__sub">管理栄養士のオンライン栄養サポート。あなたに合わせて理想の体に。チャットでいつでも相談できるから、毎日そばで寄り添えます。</p>
     <div class="hero__badges">
       <div class="hero__badge">
-        <span class="hero__badge-en">AI</span>
-        <span class="hero__badge-num">24h</span>
-        <span class="hero__badge-ja">対応</span>
+        <span class="hero__badge-num" style="font-size:1.1rem;">女性専用</span>
       </div>
       <div class="hero__badge">
-        <span class="hero__badge-num" style="font-size:1.1rem;">女性専用</span>
+        <span class="hero__badge-ja" style="font-size:10px;">管理栄養士</span>
+        <span class="hero__badge-num" style="font-size:0.95rem;">国家資格</span>
+      </div>
+      <div class="hero__badge">
+        <span class="hero__badge-num" style="font-size:1rem;">専用アプリ</span>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
@@ -380,7 +427,7 @@ nav{
         <img src="assets/images/appstore-badge.svg" alt="App Storeからダウンロード" style="height:38px;width:auto;display:block;">
       </a>
     </div>
-    <p class="hero__note">クレジットカード不要・いつでも解約可</p>
+    <p class="hero__note">いつでも解約可</p>
   </div>
   <div class="hero__right"></div>
 </div>
@@ -399,18 +446,13 @@ nav{
       </div>
       <div class="feat">
         <span class="feat__num">02</span>
-        <div class="feat__title">担当管理栄養士が<br>専属サポート</div>
-        <p class="feat__body">国家資格を持つ管理栄養士があなた専属で継続的にサポート。毎回説明不要で、体質・ホルモンまで深く理解してもらえます。</p>
+        <div class="feat__title">女性の管理栄養士による<br>1on1サポート</div>
+        <p class="feat__body">国家資格を持つ女性管理栄養士があなた専属で継続サポート。PMS・更年期・産後など女性特有の不調やメンタルまで、体質を深く理解した栄養士が対応します。</p>
       </div>
       <div class="feat">
         <span class="feat__num">03</span>
         <div class="feat__title">専用アプリで<br>プライバシーを守る</div>
         <p class="feat__body">LINEに記録が混ざらない。専用アプリだからこそ、生理や体重など誰にも見せたくない情報も気軽に記録できます。</p>
-      </div>
-      <div class="feat">
-        <span class="feat__num">04</span>
-        <div class="feat__title">女性の体質・<br>メンタルまで対応</div>
-        <p class="feat__body">PMS・更年期・産後など女性特有の不調への対応はもちろん、ストレス食い・モチベーション維持まで対応します。</p>
       </div>
     </div>
     <div style="text-align:center;margin-top:56px;">
@@ -472,61 +514,14 @@ nav{
         スポーツ特化プランで始める
         <span class="btn-arrow">→</span>
       </a>
-      <p class="goal-cta-note">クレジットカード不要・24時間お試し無料</p>
+      <p class="goal-cta-note">24時間お試し無料</p>
     </div>
   </div>
 </div>
 
-<div class="mio-layout" id="mio">
-  <div class="mio-phone-panel">
-    <img class="mio-phone-img" src="assets/images/app-screenshot.webp" alt="mioちゃんアプリ画面">
-  </div>
-  <div class="mio-content">
-    <span class="ai-badge">AI Agent</span>
-    <span class="en-label">Meet mioちゃん</span>
-    <h2 class="ja-heading">あなたの体を知りつくした<br>AI栄養コンシェルジュ</h2>
-    <p class="lead" style="margin-bottom:0;">アレルギー・体重・生活習慣…あなたのデータを把握した上で、mioちゃんが気軽に答えてくれます。</p>
-    <div class="mio-feat-list">
-      <div class="mio-feat-row">
-        <span class="mio-feat-num">01</span>
-        <div><h3>24時間いつでも相談できる</h3><p>夜中に「お菓子が食べたくなってきた…」そんな雑談からOK。気兼ねなく話しかけられるコンシェルジュ。</p></div>
-      </div>
-      <div class="mio-feat-row">
-        <span class="mio-feat-num">02</span>
-        <div><h3>アレルギー・嫌いなものを把握</h3><p>登録したアレルギー情報を記憶して、精度の高い献立提案やアドバイスをしてくれます。</p></div>
-      </div>
-      <div class="mio-feat-row">
-        <span class="mio-feat-num">03</span>
-        <div><h3>献立提案・食事記録もおまかせ</h3><p>「今日何食べよう？」その気分や現在の体重に合わせて最適な献立を立てます。</p></div>
-      </div>
-    </div>
-  </div>
-</div>
 
-<div class="split split--reverse">
-  <div class="split__photo" style="background-image:url('assets/images/hero-woman-phone2.webp');background-position:center top;background-size:cover;"></div>
-  <div class="split__content" style="background:var(--greige);">
-    <span class="en-label">Your Dedicated Dietitian</span>
-    <h2 class="ja-heading">あなた専属の管理栄養士が<br>なりたい自分をサポート</h2>
-    <p class="lead" style="margin-bottom:40px;">あなたの体質・生活リズム・気持ちをまるごと理解した栄養士が、ずっと担当。食事指導だけでなく、体調や気分の変化も一緒に追いかけながらサポートします。</p>
-    <div class="features-list">
-      <div class="feature-item">
-        <span class="feature-num">01</span>
-        <div><h3>毎回ゼロから話さなくていい</h3><p>担当者があなたの変化をすべて把握。相談のたびに同じ説明を繰り返す必要がありません。</p></div>
-      </div>
-      <div class="feature-item">
-        <span class="feature-num">02</span>
-        <div><h3>あなただけの食事プラン</h3><p>PMS・更年期・産後など女性特有の体の変化を深く理解した、あなた専用のプランを提案します。</p></div>
-      </div>
-      <div class="feature-item">
-        <span class="feature-num">03</span>
-        <div><h3>目標まで一緒にサポート</h3><p>体重だけでなく、体型・体調・気持ちの変化も一緒に追いかけて、なりたい自分まできちんとサポートします。</p></div>
-      </div>
-    </div>
-  </div>
-</div>
 
-<div class="sec sec--greige">
+<div class="sec" style="background:#fff;">
   <div class="container">
     <span class="en-label">Why miomio</span>
     <h2 class="ja-heading">他のサービスとの違い</h2>
@@ -603,15 +598,103 @@ nav{
   </div>
 </div>
 
+<div class="worry-sec">
+  <div class="container">
+    <span class="en-label">Your Concerns</span>
+    <h2 class="ja-heading">こんなお悩みありませんか？</h2>
+  </div>
+  <div class="worry-stage">
+    <div class="worry-bubble worry-bubble--top">
+      <span class="worry-deco">✦ ✦ ✦</span>
+      <p class="worry-q">食事や体のことを<br>気軽に話せる人が欲しい</p>
+      <p class="worry-a">専任の担当栄養士にいつでも相談できます。</p>
+    </div>
+    <div class="worry-bubble worry-bubble--left">
+      <span class="worry-deco">✦ ✦ ✦</span>
+      <p class="worry-q">トレーニングしているのに<br>体が変わらない</p>
+      <p class="worry-a">食事から見直すだけで、トレーニングの効果が変わります。</p>
+    </div>
+    <div class="worry-bubble worry-bubble--right">
+      <span class="worry-deco">✦ ✦ ✦</span>
+      <p class="worry-q">食物アレルギーがあって<br>食事管理が難しい</p>
+      <p class="worry-a">アレルギーに対応した食事プランを一緒に考えます。</p>
+    </div>
+    <div class="worry-bubble worry-bubble--btm-l">
+      <span class="worry-deco">✦ ✦ ✦</span>
+      <p class="worry-q">何度ダイエットしても<br>リバウンドしてしまう</p>
+      <p class="worry-a">我慢しない食べ方で、体質から変えていきます。</p>
+    </div>
+    <div class="worry-woman">
+      <img src="assets/images/worry-woman.webp" alt="miomioサポート" class="worry-woman-img">
+    </div>
+  </div>
+</div>
+
+<div class="faq-sec" id="faq">
+  <div class="container" style="text-align:center;">
+    <span class="en-label">FAQ</span>
+    <h2 class="ja-heading">よくある質問</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>男性も利用できますか？</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <p class="faq-a">miomioは基本的に女性専用のサービスです。女性会員からのご紹介に限り、男性もご利用いただけます。安心してご相談いただける環境づくりのため、ご理解をお願いいたします。</p>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>無料体験はどのくらいですか？</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <p class="faq-a">24時間の無料体験をご用意しています。期間中はいつでもキャンセル可能です。まずは気軽にお試しください。</p>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>どのアプリを使いますか？</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <p class="faq-a">miomio専用アプリをご利用いただきます。App Storeにて配信中（iOS対応）。LINEとは別の独立した環境なので、食事記録・体重・生理周期などのプライベートな情報も安心して管理できます。</p>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>担当の管理栄養士はどんな方ですか？</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <p class="faq-a">国家資格を持つ女性管理栄養士が専属で担当します。担当者はご登録時の状況を確認した上でアテンドいたします。指名制はございませんが、担当変更のご希望はいつでも承っております。</p>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>食事制限はありますか？</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <p class="faq-a">厳しい食事制限は設けていません。現在の食習慣をベースに、無理なく続けられる改善方法を管理栄養士と一緒に考えます。</p>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>いつでも解約できますか？</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <p class="faq-a">いつでも解約可能です。解約手数料や違約金は一切かかりません。次回の請求を止めるには、更新日の24時間前までにキャンセル手続きをお願いします。キャンセル後も当月末までサービスはご利用いただけます。なお、料金は前払い制のため、解約後の返金は承っておりません。解約はApp Storeのサブスクリプション設定からお手続きいただけます。</p>
+    </div>
+  </div>
+</div>
+
 <div class="cta-sec">
   <span class="en-label">Get Started</span>
   <h2>まず気軽に、<br>mioちゃんと雑談してみませんか</h2>
-  <p>24時間の無料体験。クレジットカード不要、いつでもキャンセル可。女性専用。</p>
+  <p>24時間の無料体験。いつでもキャンセル可。女性専用。</p>
   <a class="btn-cta" href="apply.html">無料相談する</a>
   <span class="cta-note">© miomio — 女性専用 管理栄養コーチング</span>
 </div>
 
 <script>
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  item.classList.toggle('open');
+}
+
 const GOALS=[
   {label:'スポーツ特化プランで始める',param:'sports'},
   {label:'ダイエット特化プランで始める',param:'diet'},

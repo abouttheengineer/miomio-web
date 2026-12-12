@@ -69,7 +69,7 @@ nav{position:sticky;top:0;z-index:90;padding:0 48px;height:68px;display:flex;ali
   background:#fff;
   padding:72px 64px;
   display:flex;flex-direction:column;justify-content:center;
-  text-align:left;
+  text-align:left;min-height:0;
 }
 .fs-body.bg-greige{background:var(--greige);}
 .fs-body.bg-cream{background:var(--cream);}
@@ -107,11 +107,11 @@ nav{position:sticky;top:0;z-index:90;padding:0 48px;height:68px;display:flex;ali
   .page-hero{padding:64px 24px 56px;}
   .breadcrumb{padding:12px 24px;}
   .fs{padding:72px 24px 0;}
-  .fs-grid,.fs-grid--rev{grid-template-columns:1fr;}
+  .fs-grid,.fs-grid--rev{grid-template-columns:1fr;min-height:auto;}
   .fs-grid--rev .fs-photo,.fs-grid--rev .fs-body{order:unset;}
-  .fs-photo{min-height:260px;}
-  .fs-body{padding:48px 24px;}
-  .fs-app-panel{padding:48px 32px;}
+  .fs-photo{min-height:260px!important;}
+  .fs-body{padding:40px 24px;justify-content:flex-start;}
+  .fs-app-panel{padding:40px 32px;}
   .cta-footer{padding:64px 24px;}
   .priv-cards{grid-template-columns:1fr;}
 }
@@ -140,7 +140,7 @@ nav{position:sticky;top:0;z-index:90;padding:0 48px;height:68px;display:flex;ali
   <h2 class="fs-heading">AIチャットだけでは続かない、<br>あなただけのカスタマイズサポート。</h2>
   <p class="fs-sub">一人ひとりの体の状態とニーズに応じて、<br>国家資格をもった女性スタッフがサポート。</p>
   <div class="fs-grid">
-    <div class="fs-photo" style="background-image:url('assets/images/hero-woman-pose.webp');background-size:contain;background-color:#fff;background-position:center center;min-height:560px;"></div>
+    <div class="fs-photo" style="background-image:url('assets/images/hero-woman-pose.webp');background-size:contain;background-color:#fff;background-position:center center;"></div>
     <div class="fs-body">
       <span class="en-label">Your Dedicated Dietitian</span>
       <p class="fs-body-text">私たちは、あなたの目標達成に向けて、身体だけでなく心にも寄り添ってサポートします。国家資格をもった専任の管理栄養士が、毎日の体調やニーズに合わせて日々を支援。話し相手になったり、冷蔵庫の状況を相談して献立を提案したり、あなたの健康をサポートします。</p>
