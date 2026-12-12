@@ -95,12 +95,43 @@ nav{position:sticky;top:0;z-index:90;padding:0 48px;height:68px;display:flex;ali
 .priv-items li::before{content:"—";color:var(--border);}
 .priv-items .good::before{content:"✓";color:var(--rose);}
 
-/* CTA FOOTER */
-.cta-footer{margin-top:0;background:var(--fg);padding:88px 80px;text-align:center;}
-.cta-footer h2{font-family:var(--serif);font-size:clamp(1.4rem,2.4vw,2rem);font-weight:300;color:#f0ece8;line-height:1.6;letter-spacing:0.04em;margin-bottom:12px;}
-.cta-footer p{font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:36px;line-height:1.9;}
-.btn-cta{display:inline-block;border:1px solid #fff;color:#fff;padding:16px 52px;border-radius:999px;font-size:13px;font-weight:400;letter-spacing:0.08em;text-decoration:none;}
-.btn-cta:hover{background:#fff;color:var(--fg);}
+/* FUNCTION GRID */
+.func-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:960px;margin:0 auto;}
+.func-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px 24px;text-align:center;}
+.func-icon{width:48px;height:48px;border-radius:50%;background:var(--greige);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+.func-icon svg{width:22px;height:22px;stroke:var(--fg-2);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.func-title{font-family:var(--serif);font-size:1rem;font-weight:400;color:var(--fg);letter-spacing:0.04em;margin-bottom:12px;}
+.func-body{font-size:13px;color:var(--fg-2);line-height:1.9;}
+.func-card--premium{grid-column:span 4;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;overflow:hidden;text-align:left;background:#F1B6BA;border-color:#F1B6BA;}
+.func-premium-photo{background:url('assets/images/yoga-event.webp') center/cover no-repeat;min-height:320px;}
+.func-premium-content{padding:48px 44px;display:flex;flex-direction:column;justify-content:center;}
+.func-card--premium .func-title{color:var(--fg);font-size:1.2rem;}
+.func-card--premium .func-body{color:var(--fg-2);}
+.func-premium-badge{font-family:var(--garamond);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fg);border:1px solid var(--fg);padding:3px 10px;border-radius:999px;display:inline-block;margin-bottom:16px;}
+.func-premium-note{font-size:11px;color:var(--fg-3);margin-top:16px;line-height:1.7;}
+.func-premium-meta{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;}
+.func-premium-meta span{font-size:12px;color:var(--fg-2);display:flex;align-items:center;gap:6px;}
+.func-premium-meta svg{width:14px;height:14px;stroke:var(--fg-3);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+
+/* SITE FOOTER */
+.site-footer{background:#fff;border-top:1px solid var(--border);padding:72px 48px 40px;text-align:center;}
+.site-footer-logo{height:28px;width:auto;display:block;margin:0 auto 40px;}
+.site-footer-nav{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-bottom:32px;}
+.site-footer-nav a{font-size:12px;color:var(--fg-3);text-decoration:none;letter-spacing:0.06em;}
+.site-footer-nav a:hover{color:var(--fg);}
+.site-footer-app{margin-bottom:40px;}
+.site-footer-app img{height:34px;width:auto;}
+.site-footer-sub{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:32px;}
+.site-footer-sub a{font-size:11px;color:var(--fg-3);text-decoration:none;letter-spacing:0.04em;}
+.site-footer-divider{border:none;border-top:1px solid var(--border);margin:0 0 24px;}
+.site-footer-bottom{display:flex;justify-content:space-between;align-items:center;}
+.site-footer-sns{font-family:var(--garamond);font-size:11px;letter-spacing:0.14em;color:var(--fg-3);display:flex;align-items:center;gap:8px;text-decoration:none;}
+.site-footer-sns:hover{color:var(--fg);}
+.site-footer-copy{font-size:11px;color:var(--fg-3);letter-spacing:0.04em;}
+@media(max-width:860px){
+  .site-footer{padding:56px 24px 32px;}
+  .site-footer-bottom{flex-direction:column;gap:12px;}
+}
 
 @media(max-width:860px){
   nav{padding:0 24px;}.nav-links{display:none;}
@@ -114,6 +145,11 @@ nav{position:sticky;top:0;z-index:90;padding:0 48px;height:68px;display:flex;ali
   .fs-app-panel{padding:40px 32px;}
   .cta-footer{padding:64px 24px;}
   .priv-cards{grid-template-columns:1fr;}
+  .func-grid{grid-template-columns:1fr 1fr;}
+  .func-card{padding:28px 20px;}
+  .func-card--premium{grid-column:span 2;grid-template-columns:1fr;}
+  .func-premium-photo{min-height:220px;}
+  .func-premium-content{padding:32px 24px;}
 }
 </style>
 </head>
@@ -122,10 +158,11 @@ nav{position:sticky;top:0;z-index:90;padding:0 48px;height:68px;display:flex;ali
 <nav>
   <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="miomio"></a>
   <div class="nav-links">
-    <a class="nav-link" href="index.html">トップ</a>
-    <a class="nav-link" href="index.html#pricing">料金</a>
+    <a class="nav-link" href="index.html#features">サービスの特徴</a>
+    <a class="nav-link" href="index.html#pricing">料金プラン</a>
+    <a class="nav-link" href="index.html#faq">よくある質問</a>
   </div>
-  <a class="nav-cta" href="apply.html">24時間無料で試す</a>
+  <a class="nav-cta" href="apply.html">無料相談する</a>
 </nav>
 
 <div class="page-hero">
@@ -140,7 +177,7 @@ nav{position:sticky;top:0;z-index:90;padding:0 48px;height:68px;display:flex;ali
   <h2 class="fs-heading">AIチャットだけでは続かない、<br>あなただけのカスタマイズサポート。</h2>
   <p class="fs-sub">一人ひとりの体の状態とニーズに応じて、<br>国家資格をもった女性スタッフがサポート。</p>
   <div class="fs-grid">
-    <div class="fs-photo" style="background-image:url('assets/images/hero-woman-pose.webp');background-size:contain;background-color:#fff;background-position:center center;"></div>
+    <div class="fs-photo" style="background-image:url('assets/images/feat01-woman.webp');background-size:cover;background-position:center top;"></div>
     <div class="fs-body">
       <span class="en-label">Your Dedicated Dietitian</span>
       <p class="fs-body-text">私たちは、あなたの目標達成に向けて、身体だけでなく心にも寄り添ってサポートします。国家資格をもった専任の管理栄養士が、毎日の体調やニーズに合わせて日々を支援。話し相手になったり、冷蔵庫の状況を相談して献立を提案したり、あなたの健康をサポートします。</p>
@@ -175,66 +212,100 @@ nav{position:sticky;top:0;z-index:90;padding:0 48px;height:68px;display:flex;ali
   </div>
 </div>
 
-<!-- FEATURE 03 -->
-<div class="fs" id="feat03">
-  <div class="fs-label-wrap"><span class="fs-label">Feature 03</span></div>
-  <h2 class="fs-heading">LINEに混ざらない、<br>プライベートな専用アプリ。</h2>
-  <p class="fs-sub">体重・生理・食べすぎた日の記録——<br>誰にも見せたくないデータは、専用アプリで守る。</p>
-  <div class="fs-grid">
-    <div class="fs-photo" style="background-image:url('assets/images/hero-woman-smile.webp');background-position:center top;"></div>
-    <div class="fs-body bg-cream">
-      <span class="en-label">Your Private Space</span>
-      <h3 class="fs-body-heading">プライバシーを守りながら<br>安心して相談できる</h3>
-      <p class="fs-body-text">他社の多くはLINEでやりとりします。でも体重や生理周期、食べすぎた日の記録——こんなデータをLINEに残したくない人も多いはずです。miomioは専用アプリだから、プライベートを守りながら相談できます。</p>
-      <div class="priv-cards">
-        <div class="priv-card">
-          <span class="priv-card-label">他社（LINE）</span>
-          <div class="priv-card-name">LINEで相談</div>
-          <ul class="priv-items">
-            <li>友達リストに記録が混在</li>
-            <li>プライバシーの不安が残る</li>
-          </ul>
-        </div>
-        <div class="priv-card hl">
-          <span class="priv-card-label">miomio</span>
-          <div class="priv-card-name">専用アプリ</div>
-          <ul class="priv-items">
-            <li class="good">体重・体調データを安全に管理</li>
-            <li class="good">プライバシーポリシー明示</li>
-          </ul>
+<!-- FEATURE 04: 主な機能 -->
+<div class="fs" id="feat04">
+  <div class="fs-label-wrap"><span class="fs-label">Feature 04</span></div>
+  <h2 class="fs-heading">miomioの主な機能</h2>
+  <p class="fs-sub">毎日のサポートから月次レポートまで、<br>必要なツールがすべて揃っています。</p>
+  <div class="func-grid">
+    <div class="func-card">
+      <div class="func-icon">
+        <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </div>
+      <h3 class="func-title">食事記録</h3>
+      <p class="func-body">写真を送るだけでAIが自動で記録・栄養分析。毎日の食事をかんたんに振り返れます。</p>
+    </div>
+    <div class="func-card">
+      <div class="func-icon">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <h3 class="func-title">体重・体調の記録</h3>
+      <p class="func-body">日々の体重や体調の変化をグラフで可視化。変化のパターンを担当栄養士と一緒に確認できます。</p>
+    </div>
+    <div class="func-card">
+      <div class="func-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <h3 class="func-title">チャット相談</h3>
+      <p class="func-body">24時間365日、いつでも気軽に相談できます。回答は担当栄養士がベストエフォートで対応します。</p>
+    </div>
+    <div class="func-card">
+      <div class="func-icon">
+        <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+      </div>
+      <h3 class="func-title">ビデオチャット</h3>
+      <p class="func-body">チケットを購入することで、担当の管理栄養士とビデオ通話が可能。より深い相談にも対応します。</p>
+    </div>
+    <div class="func-card func-card--premium">
+      <div class="func-premium-photo"></div>
+      <div class="func-premium-content">
+        <span class="func-premium-badge">Premium Only</span>
+        <h3 class="func-title">会員限定ヨガイベント</h3>
+        <p class="func-body">プレミアム会員のみが参加できる、プロのヨガインストラクターをお呼びして行うグループレッスン。食事と運動を組み合わせた体づくりを、仲間と一緒に楽しめます。栄養士が参加する場合もあり、普段はアプリ上でしか会えない担当管理栄養士とオフラインで直接お話しできる機会でもあります。</p>
+        <p class="func-premium-note">※参加人数が一定数いない場合は開催しない場合があります。</p>
+        <div class="func-premium-meta">
+          <span>
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            渋谷
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            グループレッスン
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            不定期開催
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            参加費無料
+          </span>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- FEATURE 04 -->
-<div class="fs" id="feat04">
-  <div class="fs-label-wrap"><span class="fs-label">Feature 04</span></div>
-  <h2 class="fs-heading">女性の体とメンタルに<br>深く寄り添うケア。</h2>
-  <p class="fs-sub">PMS・ホルモンバランス・産後・更年期——<br>女性特有の変化を深く理解したサポートを。</p>
-  <div class="fs-grid fs-grid--rev">
-    <div class="fs-photo" style="background-image:url('assets/images/hero-woman-8.webp');background-position:center center;"></div>
-    <div class="fs-body">
-      <span class="en-label">Women Only</span>
-      <h3 class="fs-body-heading">食事だけでなく<br>心の波にも寄り添う</h3>
-      <p class="fs-body-text">「また食べすぎた」と責めるのではなく、なぜそうなったかを一緒に振り返り、次につなげます。ホルモンの波に合わせた食事提案、暴食しそうになったときのチャット相談——意志の弱さではなく、体の仕組みとして捉えたアプローチです。</p>
-      <ul class="fs-points">
-        <li><span class="fp-dash">—</span>月経周期に合わせた栄養調整</li>
-        <li><span class="fp-dash">—</span>暴食・ストレス食いに寄り添うサポート</li>
-        <li><span class="fp-dash">—</span>産後・更年期の体質変化に対応</li>
-      </ul>
-    </div>
-  </div>
-</div>
-
 <div style="padding:80px 0 0;"></div>
 
-<div class="cta-footer">
-  <h2>まずは24時間<br>無料で体験してみませんか</h2>
-  <p>クレジットカード不要・いつでもキャンセル可・女性専用サービス</p>
-  <a class="btn-cta" href="apply.html">24時間無料で試す</a>
-</div>
+<footer class="site-footer">
+  <img class="site-footer-logo" src="assets/images/logo.svg" alt="miomio">
+  <nav class="site-footer-nav">
+    <a href="index.html">トップ</a>
+    <a href="index.html#pricing">料金プラン</a>
+    <a href="features.html">miomioの特徴</a>
+    <a href="index.html#faq">よくある質問</a>
+    <a href="apply.html">無料相談する</a>
+  </nav>
+  <div class="site-footer-app">
+    <a href="https://apps.apple.com/app/miomio/id6811325968">
+      <img src="assets/images/appstore-badge.svg" alt="App Storeからダウンロード">
+    </a>
+  </div>
+  <div class="site-footer-sub">
+    <a href="#">プライバシーポリシー</a>
+    <a href="#">特定商取引法に基づく表記</a>
+    <a href="#">会社概要</a>
+  </div>
+  <hr class="site-footer-divider">
+  <div class="site-footer-bottom">
+    <a href="https://www.instagram.com/miomio_lifeday/?hl=ja" target="_blank" rel="noopener" class="site-footer-sns">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      FOLLOW US
+    </a>
+    <span class="site-footer-copy">© miomio — 女性専用 管理栄養コーチング</span>
+  </div>
+</footer>
 
 </body>
 </html>

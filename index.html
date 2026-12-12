@@ -341,13 +341,22 @@ nav{
 }
 .faq-item.open .faq-a{display:block;}
 
-/* ── CTA ── */
-.cta-sec{background:#F1B6BA;padding:96px 80px;text-align:center;}
-.cta-sec h2{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:400;color:var(--fg);line-height:1.6;letter-spacing:0.04em;margin-bottom:14px;}
-.cta-sec p{font-size:14px;color:var(--fg-2);margin-bottom:36px;line-height:1.9;}
-.btn-cta{display:inline-block;background:var(--fg);color:#fff;padding:16px 52px;border-radius:999px;font-size:13px;font-weight:400;letter-spacing:0.08em;text-decoration:none;transition:opacity 0.15s;}
-.btn-cta:hover{opacity:0.8;}
-.cta-note{font-size:11px;color:var(--fg-3);margin-top:14px;display:block;letter-spacing:0.04em;}
+/* ── Site Footer ── */
+.site-footer{background:#fff;border-top:1px solid var(--border);padding:72px 48px 40px;text-align:center;}
+.site-footer-logo{height:28px;width:auto;display:block;margin:0 auto 40px;}
+.site-footer-nav{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-bottom:32px;}
+.site-footer-nav a{font-size:12px;color:var(--fg-3);text-decoration:none;letter-spacing:0.06em;}
+.site-footer-nav a:hover{color:var(--fg);}
+.site-footer-app{margin-bottom:40px;}
+.site-footer-app img{height:36px;width:auto;}
+.site-footer-sub{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:32px;}
+.site-footer-sub a{font-size:11px;color:var(--fg-3);text-decoration:none;}
+.site-footer-sub a:hover{color:var(--fg);}
+.site-footer-divider{border:none;border-top:1px solid var(--border);margin:0 0 24px;}
+.site-footer-bottom{display:flex;justify-content:space-between;align-items:center;}
+.site-footer-copy{font-size:11px;color:var(--fg-3);}
+.site-footer-sns{font-family:var(--garamond);font-size:11px;letter-spacing:0.14em;color:var(--fg-3);display:flex;align-items:center;gap:8px;text-decoration:none;}
+.site-footer-sns:hover{color:var(--fg);}
 
 @media(max-width:860px){
   nav{padding:0 24px;}
@@ -681,13 +690,34 @@ nav{
   </div>
 </div>
 
-<div class="cta-sec">
-  <span class="en-label">Get Started</span>
-  <h2>まず気軽に、<br>mioちゃんと雑談してみませんか</h2>
-  <p>24時間の無料体験。いつでもキャンセル可。女性専用。</p>
-  <a class="btn-cta" href="apply.html">無料相談する</a>
-  <span class="cta-note">© miomio — 女性専用 管理栄養コーチング</span>
-</div>
+<footer class="site-footer">
+  <img class="site-footer-logo" src="assets/images/logo.svg" alt="miomio">
+  <nav class="site-footer-nav">
+    <a href="#features">サービスの特徴</a>
+    <a href="#pricing">料金プラン</a>
+    <a href="features.html">miomioの特徴</a>
+    <a href="#faq">よくある質問</a>
+    <a href="apply.html">無料相談する</a>
+  </nav>
+  <div class="site-footer-app">
+    <a href="https://apps.apple.com/app/miomio/id6811325968">
+      <img src="assets/images/appstore-badge.svg" alt="App Storeからダウンロード">
+    </a>
+  </div>
+  <div class="site-footer-sub">
+    <a href="#">プライバシーポリシー</a>
+    <a href="#">特定商取引法に基づく表記</a>
+    <a href="#">会社概要</a>
+  </div>
+  <hr class="site-footer-divider">
+  <div class="site-footer-bottom">
+    <a href="https://www.instagram.com/miomio_lifeday/?hl=ja" target="_blank" rel="noopener" class="site-footer-sns">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      FOLLOW US
+    </a>
+    <span class="site-footer-copy">© miomio — 女性専用 管理栄養コーチング</span>
+  </div>
+</footer>
 
 <script>
 function toggleFaq(btn){
