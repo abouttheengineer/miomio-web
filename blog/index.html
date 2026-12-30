@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>miomio ブログ｜管理栄養士が書く、女性のための食事のはなし</title>
+  <meta name="description" content="ダイエット、女性のからだ、アレルギー、スポーツ栄養、レシピ。miomio の管理栄養士が書くブログです。">
+  <link rel="icon" href="../assets/images/icon.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body>
+  <div class="wrap">
+    <main class="main">
+      <div class="carousel" id="carousel" hidden></div>
+      <div class="info" id="info" hidden><h2>INFORMATION <span>お知らせ</span></h2><ul id="notices"></ul></div>
+      <section class="block">
+        <h2 class="bar" id="latest-title">最新記事</h2>
+        <div class="list" id="latest"><p class="empty">読み込んでいます…</p></div>
+        <p class="more" id="more" hidden><button type="button">もっと見る ＞</button></p>
+      </section>
+      <section class="block" id="popular-block" hidden><h2 class="bar">人気の記事</h2><div class="list" id="popular"></div></section>
+      <section id="writers" hidden><h2 class="bar">書いている人</h2><div class="writers" id="writer-list"></div></section>
+    </main>
+    <aside class="side">
+      <section class="dish" id="dish" hidden></section>
+      <section class="box" id="rhythm" hidden><div class="box-head"><h2>MY RHYTHM</h2><span>今日のわたし</span></div><div class="phases" id="phase-buttons"></div><div id="phase-body"></div></section>
+      <section class="box"><div class="box-head"><h2>CONCERN</h2><span>お悩みから探す</span></div><div class="chips" id="concerns"></div></section>
+      <section class="box archive" id="archive" hidden><div class="box-head"><h2>ARCHIVE</h2><span>過去の記事</span></div><div id="archive-list"></div></section>
+    </aside>
+  </div>
+  <div class="cta"><div>
+    <b>読むだけで終わらせない</b>
+    <p>あなたの食事を、管理栄養士が一緒に見ます。</p>
+    <a class="btn" href="../">24時間無料で試す</a>
+  </div></div>
+  <footer>記事は一般的な栄養の情報です。診断や治療は医師にご相談ください。<br><a href="../privacy.html">プライバシーポリシー</a><br>© miomio</footer>
+  <script type="module" src="top.js"></script>
+</body>
+</html>
